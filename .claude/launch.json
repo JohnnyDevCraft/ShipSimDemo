@@ -1,0 +1,45 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "demos",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "18087",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 18087
+    },
+    {
+      "name": "demos-source",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "18088",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/john/Source/repos/ShipSimV2/Demo"
+      ],
+      "port": 18088
+    },
+    {
+      "name": "demos-source-2",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "18089",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/john/Source/repos/ShipSimV2/Demo"
+      ],
+      "port": 18089
+    }
+  ]
+}

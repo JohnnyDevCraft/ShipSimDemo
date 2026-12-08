@@ -1,4 +1,4 @@
-const MPS_VERSION = "bce6d08e43fde89bea89a30ec8920e5f1b2e8da94d34104951172b65db5e612d";
+const MPS_VERSION = "2ad0f9f8a3083311c45686e5b6da555c2fbb9bcba5188ff9b3b6895dc8c844e3";
 "use strict";
 (() => {
   // demo-app/pwa/worker/worker-core.ts
@@ -7,16 +7,22 @@ const MPS_VERSION = "bce6d08e43fde89bea89a30ec8920e5f1b2e8da94d34104951172b65db5
   var BATCH_FILES = 4;
   var BATCH_BYTES = 25 * 1024 * 1024;
   var PARALLEL_DOWNLOADS = 2;
-  var CORE_PARALLEL_DOWNLOADS = 6;
+  var SHELL_PARALLEL_DOWNLOADS = 6;
+  var DEFAULT_TIMEOUT_MS = 6e4;
   function createWorkerCore(options) {
     const { caches, version, scope, origin } = options;
+    const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
     const appPath = `${scope}app/`;
-    const neverCached = /* @__PURE__ */ new Set([`${scope}sw.js`, new URL(options.manifestUrl).pathname]);
+    const neverAnswered = /* @__PURE__ */ new Set([`${scope}sw.js`, `${scope}version.json`, new URL(options.manifestUrl).pathname]);
     let manifest = null;
     let byPath = null;
+    let folders = null;
     let lastErrors = [];
+    const inFlight = /* @__PURE__ */ new Map();
     const fileKey = (entry) => `${origin}${scope}__mps/${entry.sha256}`;
     const listKey = (forVersion) => `${origin}${scope}__mps/list/${forVersion}`;
+    const offlineKey = `${origin}${scope}__mps/offline`;
+    const offlineSet = (list) => [...list.station, ...list.heavy];
     async function loadList() {
       if (manifest) {
         return manifest;
@@ -30,20 +36,46 @@ const MPS_VERSION = "bce6d08e43fde89bea89a30ec8920e5f1b2e8da94d34104951172b65db5
     }
     function useList(list) {
       manifest = list;
-      byPath = new Map([...list.core, ...list.heavy].map((entry) => [entry.url, entry]));
+      const all = [...list.shell, ...list.station, ...list.heavy];
+      byPath = new Map(all.map((entry) => [entry.url, entry]));
+      folders = new Set(all.filter((entry) => entry.url.endsWith("/index.html")).map((entry) => entry.url.slice(0, -"/index.html".length)));
     }
-    async function download(entry, files) {
-      const response = await options.fetch(`${origin}${entry.url}`, { cache: "no-cache" });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+    async function timedFetch(url, init) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await options.fetch(url, { ...init, signal: controller.signal });
+        const content = await response.arrayBuffer();
+        return new Response(content, { status: response.status, headers: response.headers });
+      } catch (error) {
+        if (controller.signal.aborted) {
+          throw new Error(`timed out after ${Math.round(timeoutMs / 1e3)} s`);
+        }
+        throw error;
+      } finally {
+        clearTimeout(timer);
       }
-      const content = await response.arrayBuffer();
-      const hash = await options.digest(content);
-      if (hash !== entry.sha256) {
-        throw new Error("content does not match its hash (a deployment may be in progress)");
+    }
+    function download(entry, files) {
+      const running = inFlight.get(entry.sha256);
+      if (running) {
+        return running;
       }
-      const type = response.headers.get("content-type") ?? "application/octet-stream";
-      await files.put(fileKey(entry), new Response(content, { headers: { "content-type": type, "content-length": String(content.byteLength) } }));
+      const task = (async () => {
+        const response = await timedFetch(`${origin}${entry.url}`, { cache: "no-cache" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const content = await response.arrayBuffer();
+        const hash = await options.digest(content);
+        if (hash !== entry.sha256) {
+          throw new Error("content does not match its hash (a deployment may be in progress)");
+        }
+        const type = response.headers.get("content-type") ?? "application/octet-stream";
+        await files.put(fileKey(entry), new Response(content, { headers: { "content-type": type, "content-length": String(content.byteLength) } }));
+      })().finally(() => inFlight.delete(entry.sha256));
+      inFlight.set(entry.sha256, task);
+      return task;
     }
     async function missing(entries, files) {
       const present = await Promise.all(entries.map(async (entry) => !!await files.match(fileKey(entry))));
@@ -66,7 +98,7 @@ const MPS_VERSION = "bce6d08e43fde89bea89a30ec8920e5f1b2e8da94d34104951172b65db5
       return failures;
     }
     async function install() {
-      const response = await options.fetch(`${options.manifestUrl}?v=${version}`, { cache: "no-store" });
+      const response = await timedFetch(`${options.manifestUrl}?v=${version}`, { cache: "no-store" });
       if (!response.ok) {
         throw new Error(`precache list: HTTP ${response.status}`);
       }
@@ -74,8 +106,11 @@ const MPS_VERSION = "bce6d08e43fde89bea89a30ec8920e5f1b2e8da94d34104951172b65db5
       if (list.version !== version) {
         throw new Error(`precache list is version ${list.version}, this worker is version ${version}`);
       }
+      if (!Array.isArray(list.shell) || !Array.isArray(list.station) || !Array.isArray(list.heavy)) {
+        throw new Error("precache list has no shell, station and heavy tiers");
+      }
       const files = await caches.open(FILES_CACHE);
-      const failures = await pool(await missing(list.core, files), CORE_PARALLEL_DOWNLOADS, (entry) => download(entry, files));
+      const failures = await pool(await missing(list.shell, files), SHELL_PARALLEL_DOWNLOADS, (entry) => download(entry, files));
       if (failures.length) {
         throw new Error(`install failed: ${failures.map((failure) => `${failure.item.url} (${describe(failure.error)})`).join(", ")}`);
       }
@@ -87,7 +122,7 @@ const MPS_VERSION = "bce6d08e43fde89bea89a30ec8920e5f1b2e8da94d34104951172b65db5
       if (!list) {
         return;
       }
-      const keep = new Set([...list.core, ...list.heavy].map((entry) => fileKey(entry)));
+      const keep = new Set([...list.shell, ...list.station, ...list.heavy].map((entry) => fileKey(entry)));
       const files = await caches.open(FILES_CACHE);
       for (const key of await files.keys()) {
         if (!keep.has(key.url)) {
@@ -96,21 +131,40 @@ const MPS_VERSION = "bce6d08e43fde89bea89a30ec8920e5f1b2e8da94d34104951172b65db5
       }
       const meta = await caches.open(META_CACHE);
       for (const key of await meta.keys()) {
-        if (key.url !== listKey(version)) {
+        if (key.url !== listKey(version) && key.url !== offlineKey) {
           await meta.delete(key);
         }
       }
+      for (const name of await caches.keys()) {
+        if (name.startsWith("mps-") && name !== FILES_CACHE && name !== META_CACHE) {
+          await caches.delete(name);
+        }
+      }
+    }
+    async function offline() {
+      return !!await (await caches.open(META_CACHE)).match(offlineKey);
+    }
+    async function setOffline(on) {
+      const meta = await caches.open(META_CACHE);
+      if (on) {
+        await meta.put(offlineKey, new Response("1"));
+      } else {
+        await meta.delete(offlineKey);
+      }
+      return status();
     }
     async function status() {
       const list = await loadList();
+      const wanted = await offline();
       if (!list) {
-        return { state: "not-installed", version, done: 0, total: 0, bytes: 0, totalBytes: 0, errors: [] };
+        return { state: "not-installed", version, done: 0, total: 0, bytes: 0, totalBytes: 0, errors: [], offline: wanted };
       }
-      const absent = await missing(list.heavy, await caches.open(FILES_CACHE));
+      const set = offlineSet(list);
+      const absent = await missing(set, await caches.open(FILES_CACHE));
       const absentBytes = absent.reduce((sum, entry) => sum + entry.bytes, 0);
-      const totalBytes = list.heavy.reduce((sum, entry) => sum + entry.bytes, 0);
+      const totalBytes = set.reduce((sum, entry) => sum + entry.bytes, 0);
       const state = absent.length === 0 ? "complete" : lastErrors.length ? "failed" : "preparing";
-      return { state, version, done: list.heavy.length - absent.length, total: list.heavy.length, bytes: totalBytes - absentBytes, totalBytes, errors: state === "failed" ? lastErrors : [] };
+      return { state, version, done: set.length - absent.length, total: set.length, bytes: totalBytes - absentBytes, totalBytes, errors: state === "failed" ? lastErrors : [], offline: wanted };
     }
     async function preloadBatch() {
       const list = await loadList();
@@ -120,7 +174,7 @@ const MPS_VERSION = "bce6d08e43fde89bea89a30ec8920e5f1b2e8da94d34104951172b65db5
       const files = await caches.open(FILES_CACHE);
       const batch = [];
       let batchBytes = 0;
-      for (const entry of await missing(list.heavy, files)) {
+      for (const entry of await missing(offlineSet(list), files)) {
         if (batch.length === BATCH_FILES || batch.length > 0 && batchBytes + entry.bytes > BATCH_BYTES) {
           break;
         }
@@ -131,35 +185,77 @@ const MPS_VERSION = "bce6d08e43fde89bea89a30ec8920e5f1b2e8da94d34104951172b65db5
       lastErrors = failures.map((failure) => ({ url: failure.item.url, reason: describe(failure.error) }));
       return status();
     }
+    async function changedFiles(list) {
+      const meta = await caches.open(META_CACHE);
+      const known = /* @__PURE__ */ new Set();
+      for (const key of await meta.keys()) {
+        if (!key.url.startsWith(`${origin}${scope}__mps/list/`) || key.url === listKey(version)) continue;
+        const other = await (await meta.match(key))?.json();
+        for (const entry of other ? [...other.shell, ...other.station, ...other.heavy] : []) known.add(entry.sha256);
+      }
+      return offlineSet(list).filter((entry) => !known.has(entry.sha256));
+    }
+    async function stageBatch() {
+      const list = await loadList();
+      if (!list) {
+        return status();
+      }
+      const files = await caches.open(FILES_CACHE);
+      const absent = await missing(await changedFiles(list), files);
+      const batch = absent.slice(0, BATCH_FILES);
+      const failures = await pool(batch, PARALLEL_DOWNLOADS, (entry) => download(entry, files));
+      lastErrors = failures.map((failure) => ({ url: failure.item.url, reason: describe(failure.error) }));
+      const left = absent.length - batch.length + failures.length;
+      const base = await status();
+      return { ...base, state: left === 0 ? "complete" : failures.length ? "failed" : "preparing", errors: failures.length ? lastErrors : [] };
+    }
     function respond(request) {
       if (request.method !== "GET") {
         return null;
       }
       const url = new URL(request.url);
-      if (url.origin !== origin || !url.pathname.startsWith(scope) || neverCached.has(url.pathname)) {
+      if (url.origin !== origin || !url.pathname.startsWith(scope) || neverAnswered.has(url.pathname)) {
         return null;
+      }
+      const navigation = request.mode === "navigate";
+      if (navigation && folders?.has(url.pathname)) {
+        return Promise.resolve(Response.redirect(`${origin}${url.pathname}/${url.search}`, 301));
       }
       const path = url.pathname.endsWith("/") ? `${url.pathname}index.html` : url.pathname;
-      const navigation = request.mode === "navigate";
-      if (byPath && !byPath.has(path) && !(navigation && path.startsWith(appPath))) {
+      if (byPath && !byPath.has(path) && !(navigation && path.startsWith(appPath)) && !(navigation && folders?.has(url.pathname))) {
         return null;
       }
-      return serve(request, path, navigation);
+      return serve(request, url, path, navigation);
     }
-    async function serve(request, path, navigation) {
+    async function serve(request, url, path, navigation) {
       await loadList();
+      if (navigation && folders?.has(url.pathname)) {
+        return Response.redirect(`${origin}${url.pathname}/${url.search}`, 301);
+      }
       let entry = byPath?.get(path);
       if (!entry && navigation && path.startsWith(appPath)) {
         entry = byPath?.get(`${appPath}index.html`);
       }
-      const cached = entry ? await (await caches.open(FILES_CACHE)).match(fileKey(entry)) : void 0;
-      if (!cached) {
+      if (!entry) {
         return options.fetch(request);
+      }
+      const files = await caches.open(FILES_CACHE);
+      let cached = await files.match(fileKey(entry));
+      if (!cached) {
+        try {
+          await download(entry, files);
+          cached = await files.match(fileKey(entry));
+        } catch {
+          return options.fetch(request);
+        }
+        if (!cached) {
+          return options.fetch(request);
+        }
       }
       const range = request.headers.get("range");
       return range ? slice(cached, range) : cached;
     }
-    return { install, activate, preloadBatch, status, respond };
+    return { install, activate, preloadBatch, stageBatch, status, setOffline, respond };
   }
   async function slice(response, range) {
     const content = await response.arrayBuffer();
@@ -231,6 +327,10 @@ const MPS_VERSION = "bce6d08e43fde89bea89a30ec8920e5f1b2e8da94d34104951172b65db5
       event.waitUntil(core.preloadBatch().then(reply));
     } else if (message?.type === "status") {
       event.waitUntil(core.status().then(reply));
+    } else if (message?.type === "stageBatch") {
+      event.waitUntil(core.stageBatch().then(reply));
+    } else if (message?.type === "setOffline") {
+      event.waitUntil(core.setOffline(!!message.on).then(reply));
     }
   });
 })();

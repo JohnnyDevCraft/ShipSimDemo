@@ -1,6 +1,34 @@
 # ShipsMS demos
 
-This repository is the home of the standalone ShipsMS demos, separate from the simulator repository. Publish its root to GitHub Pages. `index.html` links to all twenty-two demos; each screen lives in its own folder. `Shared/` holds the scripts Helm Control and Navigation Control have in common, and the shared console look and controls (`console.css`, `console-ui.js`) that Navigation, Reactor, Battery, Power Distribution, Communications, Transporter, Cargo Bay, Shields, Tractor Beam, Warp Field, Fighter, Command, Torpedo Assembly, Torpedo Launch, EPW and EBW Control use, and the targeting scope the three weapon consoles and Fighter Control share (`scope.js`, `scope.css`, the 3D `scene.js`, and `energy-weapon.js` and `.css` for EPW and EBW), and the quick switch every page's menu carries (`quick-switch.js`: the five divisions and an overlay of their consoles), and the menu's **Enter Fullscreen** button (`fullscreen.js`: browser fullscreen in an ordinary tab), and the weapons fire on the short range scans and camera scopes (`weapons-fire.js`: Tactical Officer's scanner look and the targeting scope's look, at true scale) with the demo's combat that makes it (`demo-battle.js`, `DemoBattle`: the engagement of four ships the scopes, Fighter and the View Screen show, and the enemy ship Helm and Navigation add; at hull 0 that enemy is a wreck), and the combat state every console reads (`demo-combat.js`, `DemoCombat`, MissionProtocol 1.0.0-Beta10: critical damage on the ship's components and the shields of stations and settlements, set from every menu's Critical damage and shared by every tab). `Weapons/` contains the compiled assets for the one remaining Angular screen (Tactical Officer).
+The Mission Protocol demo consoles are **one Angular app** at `/ShipSimDemo/app/`: the station picker and all 23 consoles as hash routes (`app/#/helm`, `app/#/battery`, ...). Switching stations (picker, Quick switch, **‹ Stations**, links between consoles, Reset demo) never loads a new page or opens a tab, so browser fullscreen and the installed app stay as they are. Every old address (`<Console>/index.html`, `<Console>/`, the root, `Weapons/`) is a small redirect page into the matching route. The site is published to GitHub Pages from the ShipSimDemo repository: see **Publishing to ShipSimDemo**, **Migration from the separate demo pages**, **Rollback**, **Device checklist** and **Old addresses** below.
+
+## Workspace
+
+Everything editable is in the private `demo-app/` workspace (never published):
+
+- `demo-app/consoles/<Console>/index.html` and its stylesheets: each console's markup and look, the behaviour and visual reference of record. `demo-app/consoles/Shared/` holds the shared stylesheets.
+- `demo-app/static-src/`: the consoles' readable scripts (`Shared/` for the common ones: `console-ui.js`, `quick-switch.js`, `demo-combat.js`, `demo-battle.js`, the 3D `scene.bundle.js`, ...).
+- `demo-app/projects/station-picker/`: the Angular app. `stations/console-sandbox.ts` runs a console's unchanged scripts with their page globals (timers, frames, window and document listeners, audio, storage, `location`) bound to the app, so a console is paused when closed, resumed on return and torn down on Reset demo; links and `location` changes to demo pages become router navigation. Helm, DOT Bay, Life Support and Science keep their timers running while closed (their systems carry on); the other consoles keep their values and pause. Only the most recent closed 3D console is kept (tablet memory). `stations/generated/` is generated (ignored by Git).
+- `demo-app/pwa/inventory.json`: the one station list (routes, quick switch, redirects, tests); `demo-app/pwa/worker/`: the service worker source.
+- `scripts/build-consoles.cjs` turns each console page into a lazy route module (markup, its CSS scoped to the console's root element, its scripts in page order); `scripts/build-redirects.cjs` writes the redirect pages; `scripts/build-pwa.cjs` builds the app into `app/`, bundles `sw.js` and writes the precache list; `scripts/check-publish.cjs` and `scripts/publish-copy.cjs` check and copy a publish tree. Tool paths come from `scripts/lib/tools.cjs` (the workspace's own install; `ESBUILD` and `PLAYWRIGHT_MODULE` override).
+
+Edit the sources in `demo-app/`, never the generated or built files.
+
+## Build, check and test (from a clean checkout)
+
+```sh
+cd Demo/demo-app
+npm ci                                   # the workspace's own lockfile (Node 24, see .nvmrc)
+npx playwright install chromium webkit   # browsers for the tests
+npm run build                            # redirect pages, console modules, app -> ../app, sw.js, precache list
+npm run check                            # generated modules, redirects, sw.js and precache list are up to date
+npm test                                 # Node unit tests (tests/*.test.cjs)
+npm run test:e2e                         # browser tests in Chromium and WebKit (tests/run-e2e.cjs)
+node ../scripts/publish-copy.cjs <target>   # copy the publish tree
+node ../scripts/check-publish.cjs <target>  # no private source, maps or secrets; every redirect; Pages limits; worker matches
+```
+
+`npm run build:picker` rebuilds only the console modules and the app. Icons are committed; `node ../scripts/build-pwa.cjs --icons` re-renders them (macOS `sips`).
 
 ## Fullscreen in a Chrome tab (no install)
 
@@ -8,9 +36,9 @@ Every demo console has **Enter Fullscreen** in its menu (☰ in the header bar, 
 
 - **Android (Chrome):** open a demo → ☰ → **Enter Fullscreen**. Chrome's address bar and tabs go away at once and the console fills the screen. Android may still show its status and navigation bars when you swipe in from an edge; a web page cannot keep them hidden for good.
 - **Leaving:** ☰ → **Exit Fullscreen**, or Android **Back** (Esc on a desktop). The menu always shows the real state, however fullscreen ended.
-- **Switching consoles:** a browser ends fullscreen whenever the page changes. After a switch made from fullscreen (Quick switch), the next console shows **Fullscreen** at the bottom of the screen for a few seconds: tap it to go back, or ✕ to stay out. It stays in the same tab either way.
+- **Switching consoles:** the consoles are one app, so fullscreen stays on when you switch (Quick switch, **‹ Stations**, links between consoles). After you or the browser leave fullscreen, the app never goes back into it by itself.
 - **When it is not possible:** a browser that cannot show a page fullscreen (iPhone Safari) or refuses it says so in a short notice at the bottom of the screen, and the console carries on as it was.
-- It does not touch the installable app below: a tab in browser fullscreen is still a normal tab (no **‹ Stations**, links unchanged).
+- In the installed app below there is no fullscreen control and the app never asks for fullscreen. A tab in browser fullscreen is still a tab: it keeps the control.
 
 ## Install on a tablet (preview)
 
@@ -26,35 +54,132 @@ The demos are also one installable app (a progressive web app) for a tablet in l
 - **iPad:** the Home Screen app stays as it was (the status bar stays visible; iPadOS does not hide it for web apps).
 - **Desktop Chrome:** an installed app stays a normal app window. In a desktop browser that has opened `/app/` before, a demo page viewed in full screen (F11) may show **‹ Stations**, and that tab keeps it until it is closed; it only leads to the station picker.
 - In the app every demo has a **‹ Stations** control beside the emblem; links to the public page and links that would open another tab stay in the app window, so one console is shown at a time. Linked consoles keep the session when you switch: Helm's ship keeps flying on View Screen and Navigation, and DOT Bay's repairs carry on in Command.
-- Limits: iPad cannot lock landscape; sound unlocks with a tap on each station; on Android the installed app may open links to the public page; a wrong address under `/app/` shows GitHub's 404 until the app has been opened once; the autopilot steers only while Helm is open.
+- Limits: iPad cannot lock landscape; sound unlocks with a tap on each station; on Android the installed app may open links to the public page; a wrong address under `/app/` shows GitHub's 404 until the app has been opened once; Helm, DOT Bay, Life Support and Science carry on while another console is open in the same app (not after the app is closed).
 - Offline: emulated in Chromium, all 23 demos open with their 3D models and sounds from a cold start with no network. Real-device (Android and iPad) results are reported separately once the device checklist has been run; until then no offline claim is made for real devices. Layout: every demo fits 960×600 (the whole 8-inch screen, as the fullscreen app gets it) and 1280×800 in emulation, with **‹ Stations** at least 44×44; Torpedo Assembly's Impact/Proximity options sit on its Configure page and fit once it is open (still on the device checklist).
 
-How it works: `app/` is the station picker (built from the private `demo-app/projects/station-picker`; its manifest asks for `"display": "fullscreen"`, and browsers that cannot do fullscreen fall back to a standalone window), `sw.js` is the service worker at the site root (scope `/ShipSimDemo/`, registered only by `app/`), and `app/precache-manifest.json` lists every published file with its SHA-256. `Shared/app-shell.js` adds the back control only inside the app: a standalone window, a fullscreen window that the app's service worker controls (a desktop tab in F11 or using the Fullscreen API does not count), or a tab the picker opened. Build with `node scripts/build-static.cjs && node scripts/build-pwa.cjs` in the source repository, check with `node scripts/build-pwa.cjs --check` and `node scripts/check-publish.cjs <target>`, and copy with `node scripts/publish-copy.cjs <target>`.
+How it works: `app/` is the single app (built from the private `demo-app/projects/station-picker`; its manifest asks for `"display": "fullscreen"`, and browsers that cannot do fullscreen fall back to a standalone window), `sw.js` is the service worker at the site root (scope `/ShipSimDemo/`, registered by `app/`), and `app/precache-manifest.json` lists every published file with its SHA-256. In a browser tab the full offline set (models and sounds) downloads only after **Make available offline** on the picker; the installed app prepares it automatically. See **Build, check and test** above for the commands.
 
 ## Local preview
 
+The app is built for `/ShipSimDemo/app/`, so a preview must serve the site under `/ShipSimDemo/`, as GitHub Pages does (a plain server at `/` loads the picker's shell but not the app). From the ShipSimV2 repository root:
+
 ```sh
-python3 -m http.server 18087 --bind 127.0.0.1
+node Demo/scripts/preview.cjs ../ShipSimDemo 18087   # a ShipSimDemo working copy (or any publish tree)
+node Demo/scripts/preview.cjs Demo 18087             # this build, before it is published
 ```
 
-Open http://localhost:18087/. No simulator server or account is needed. Demo state is local sample state.
+Open http://localhost:18087/ShipSimDemo/ (it redirects to the station picker at `/ShipSimDemo/app/`). Old addresses work too, for example http://localhost:18087/ShipSimDemo/Helm/. No simulator server or account is needed; demo state is local sample state. `localhost` counts as a secure origin, so the worker, Offline ready and desktop install work in the preview.
+
+## Publishing to ShipSimDemo
+
+ShipSimDemo (https://github.com/JohnnyDevCraft/ShipSimDemo, served at https://johnnydevcraft.github.io/ShipSimDemo/) holds only a publish of this build: GitHub Pages serves its `master` branch, with no staging host, so **merging to `master` is the release**. Everything published comes from one ShipSimV2 commit on `main` (the source commit, S); never edit the ShipSimDemo copy by hand. From the ShipSimV2 repository root, with ShipSimDemo checked out next to it:
+
+```sh
+git switch main && git pull --ff-only                    # S: the commit you publish (record its full SHA)
+(cd Demo/demo-app && npm ci && npm run build && npm run check && npm test)
+git -C ../ShipSimDemo switch -c release/single-app-$(git rev-parse --short=7 HEAD) origin/master
+git -C ../ShipSimDemo rm -rq -- . ':!.gitignore' ':!README.md'   # explicit removal: nothing old is left behind
+node Demo/scripts/publish-copy.cjs ../ShipSimDemo        # the publish tree (no demo-app/, scripts/ or tests/)
+cp Demo/README.md ../ShipSimDemo/README.md               # the two READMEs stay identical
+node Demo/scripts/check-publish.cjs ../ShipSimDemo       # private source, maps, secrets, redirects, Pages limits, worker
+node Demo/tests/release/run-release.cjs                  # release tests against ../ShipSimDemo (see below)
+git -C ../ShipSimDemo add -A
+git -C ../ShipSimDemo commit -m "Publish ShipSimV2 $(git rev-parse HEAD)"
+```
+
+Push the release branch and open a pull request into `master` that names S, lists what changes for visitors and links the address table. **Merge it as a merge commit** (not squash or rebase) so that rollback is a single `git revert -m 1`. GitHub Pages builds within about a minute; the live site may then show the previous pages for up to 10 minutes (Pages caches with `max-age=600`). After that window, run the live checks and the device checklist:
+
+```sh
+DEMO_BASE=https://johnnydevcraft.github.io/ShipSimDemo RELEASE_CASES='TEST-00[57]' ENGINES=chromium node Demo/tests/release/release-app.cjs
+```
+
+Release tests (`Demo/tests/release/`; `RELEASE_ROOT` picks the tree, default `../ShipSimDemo`; `SOURCE_SHA` defaults to this repository's `HEAD`):
+
+```sh
+node Demo/tests/release/run-release.cjs                       # all release tests, then the app's suites on the published tree
+node --test Demo/tests/release/release-tree.test.cjs          # source commit, parity with a fresh publish, forbidden content, limits, install identity
+node --test Demo/tests/release/release-readme.test.cjs        # this README's release sections and the address table
+node Demo/tests/release/release-app.cjs                       # 23 routes, in-app switching, 150 old-address cases, local preview
+node Demo/tests/release/release-rehearsal.cjs                 # old -> new -> old on one profile: settings kept, old addresses online and offline, rollback
+RELEASE_MERGE=<sha> RESULTS_FILE=<file> node --test Demo/tests/release/release-after.test.cjs   # after the merge: revert check, evidence
+```
+
+## Migration from the separate demo pages
+
+What changes for someone who already uses the demos:
+
+- **One app, one icon.** The installed app keeps its identity (`/ShipSimDemo/app/`, scope `/ShipSimDemo/`, worker `/ShipSimDemo/sw.js`), so it updates in place; no second icon appears and nothing needs reinstalling.
+- **Settings are kept.** Key bindings (Helm, Fighter), sound, View Screen settings, plotted destinations, critical damage and the other saved demo state are read by the app in the same form.
+- **Old bookmarks keep working.** Every old address redirects into the app (see **Old addresses**), with its query (`?models=0`, `?battle=0`) applied to the station it opens.
+- **Applying the update on a device that already has the demos:** open the installed app (or the `/app/` tab), **wait until the picker says Offline ready**, then tap **Update**. Tapping Update while offline preparation is still downloading can stall the reload for minutes on the old version (it cannot be fixed in the old picker); if that happens, close the app completely and open it again. Until the update is applied, an old address still shows the old page from the device's cache; afterwards it redirects.
+- **Visitors without the app** get the new site on their next visit, but GitHub Pages may serve the previous pages for up to 10 minutes after a release.
+- The full offline set is about 196 MB; models and sounds that did not change are not downloaded again.
+
+## Rollback
+
+Rollback is a revert of the release merge on ShipSimDemo `master` (`git revert -m 1 <release merge>`): no history rewrite and no force push.
+
+```sh
+git -C ../ShipSimDemo switch -c revert/single-app origin/master
+git -C ../ShipSimDemo revert -m 1 <release merge SHA>
+git -C ../ShipSimDemo push -u origin revert/single-app   # open a pull request and merge it normally
+```
+
+The revert brings back the previous site byte for byte, including its `sw.js`. Devices that had upgraded are offered the previous version: before a station has started, the app shows **Updating** and restarts into the old picker (if the check takes longer than about 3 seconds, the app starts and offers **Update** instead); with a station open, **Update** appears and nothing reloads until it is tapped. Only files whose content differs are downloaded; unchanged models and sounds stay cached (both versions key files by their SHA-256). Settings written by the app remain readable by the old pages. Check the live site again after the 10-minute Pages cache window.
+
+Roll back when a live check or a device checklist item fails in a way that stops a console from being used.
+
+## Device checklist
+
+Run on the live site after the release merge (it does not gate the merge), on the iPad and the ONN 8-inch tablet, each as the installed app and as a browser tab: four columns per item. Record each result as **pass**, **fail** or **unverified** (not run); emulation is never recorded as a device result. Prepare beforehand: before the release, open the installed app and a tab on each device, reach **Offline ready** and change one setting (for example a Helm key binding or the sound switch).
+
+- [ ] D1 Update from the previous install: open the app, wait for Offline ready, tap Update; it reopens as the single app with the same icon.
+- [ ] D2 The setting changed before the release is still set.
+- [ ] D3 One old address (https://johnnydevcraft.github.io/ShipSimDemo/Helm/) opens Helm in the app.
+- [ ] D4 Offline: turn on airplane mode, close the app completely, reopen it; the picker opens, and Helm, View Screen and Fighter open with their 3D models and sound.
+- [ ] D5 Switching stations from the picker and from Quick switch reloads nothing (on Android, the installed app stays fullscreen).
+
+## Old addresses
+
+Generated from `demo-app/pwa/inventory.json`, like the redirect pages and the app's routes (`tests/release/release-readme.test.cjs` checks all three agree). Each old address also works as `<address>index.html` and without its trailing slash, and keeps its query.
+
+| Old address | Opens | Station |
+|---|---|---|
+| `/ShipSimDemo/` | `/ShipSimDemo/app/` | Station picker |
+| `/ShipSimDemo/Command/` | `/ShipSimDemo/app/#/command` | Command Control |
+| `/ShipSimDemo/ViewScreen/` | `/ShipSimDemo/app/#/viewscreen` | View Screen |
+| `/ShipSimDemo/Communications/` | `/ShipSimDemo/app/#/communications` | Communications |
+| `/ShipSimDemo/Reactor/` | `/ShipSimDemo/app/#/reactor` | Reactor Control |
+| `/ShipSimDemo/Battery/` | `/ShipSimDemo/app/#/battery` | Battery Control |
+| `/ShipSimDemo/PowerDistribution/` | `/ShipSimDemo/app/#/powerdistribution` | Power Distribution |
+| `/ShipSimDemo/LifeSupport/` | `/ShipSimDemo/app/#/lifesupport` | Life Support Control |
+| `/ShipSimDemo/DotBay/` | `/ShipSimDemo/app/#/dotbay` | DOT Bay Control |
+| `/ShipSimDemo/Docking/` | `/ShipSimDemo/app/#/docking` | Docking Control |
+| `/ShipSimDemo/WarpField/` | `/ShipSimDemo/app/#/warpfield` | Warp Field Control |
+| `/ShipSimDemo/Science/` | `/ShipSimDemo/app/#/science` | Science Console |
+| `/ShipSimDemo/Transporter/` | `/ShipSimDemo/app/#/transporter` | Transporter Control |
+| `/ShipSimDemo/CargoBay/` | `/ShipSimDemo/app/#/cargobay` | Cargo Bay |
+| `/ShipSimDemo/TractorBeam/` | `/ShipSimDemo/app/#/tractorbeam` | Tractor Beam Control |
+| `/ShipSimDemo/TacticalOfficer/` | `/ShipSimDemo/app/#/tacticalofficer` | Tactical Officer Control |
+| `/ShipSimDemo/Shields/` | `/ShipSimDemo/app/#/shields` | Shield System Control |
+| `/ShipSimDemo/TorpedoAssembly/` | `/ShipSimDemo/app/#/torpedoassembly` | Torpedo Assembly |
+| `/ShipSimDemo/TorpedoLaunch/` | `/ShipSimDemo/app/#/torpedolaunch` | Torpedo Launch Control |
+| `/ShipSimDemo/PhaseCannon/` | `/ShipSimDemo/app/#/phasecannon` | Phase Cannon · EPW |
+| `/ShipSimDemo/PhaserArray/` | `/ShipSimDemo/app/#/phaserarray` | Phaser Array · EBW |
+| `/ShipSimDemo/Helm/` | `/ShipSimDemo/app/#/helm` | Helm Control |
+| `/ShipSimDemo/Navigation/` | `/ShipSimDemo/app/#/navigation` | Navigation Control |
+| `/ShipSimDemo/Fighter/` | `/ShipSimDemo/app/#/fighter` | Fighter Control |
+| `/ShipSimDemo/Weapons/` | `/ShipSimDemo/app/#/tacticalofficer` | Tactical Officer Control (Weapons/ was its old build) |
 
 ## Helm and Navigation
 
-Helm Control flies the ship; Navigation Control sets destinations. They share one stand-in navigation computer through the browser's `localStorage`, so a destination set on Navigation Control appears on Helm Control in another tab. See `Helm/README.md` and `Navigation/README.md`.
-
-Their scripts are minified from readable sources in the private workspace:
-
-```sh
-node scripts/build-static.cjs          # demo-app/static-src/<Page>/*.js -> <Page>/*.js
-node scripts/build-static.cjs --check  # exit 1 if a public script is stale
-```
-
-esbuild is taken from `ESBUILD`, or from the simulator workspace's `ng-app/node_modules`. A source named `*.bundle.js` is bundled with three.js from `demo-app/render-deps` (the weapon consoles' 3D scene, `Shared/scene.js`). Edit the sources, not the minified files.
+Helm Control flies the ship; Navigation Control sets destinations. They share one stand-in navigation computer through the browser's `localStorage`, so a destination set on Navigation Control appears on Helm Control, in the same app or in another tab. See `Helm/README.md` and `Navigation/README.md`.
 
 ## Tests
 
 ```sh
+node tests/run-unit.cjs             # every Node unit test (npm test)
+node tests/run-e2e.cjs [names...]   # every browser test, or those whose file names match (npm run test:e2e); E2E_ALL=1 adds the slow PWA journeys
 node --test tests/*.test.cjs        # navigation computer, world and widget rules
 node tests/helm-map.cjs             # Helm scanner maps
 node tests/helm-destination.cjs     # Helm's Selected Destination widget
@@ -90,14 +215,15 @@ node tests/fighter-control.cjs      # Fighter Control
 node tests/fighter-layout.cjs       # Fighter Control fits iPad landscape through 4K
 node tests/command-control.cjs      # Command Control
 node tests/command-layout.cjs       # Command Control fits phones from 360×640 to 430×932
-node tests/demo-index.cjs           # index link
+node tests/legacy-urls.cjs          # every old address lands on its station; the root on the picker; Weapons/ on Tactical Officer
+node tests/single-app.cjs           # one document: a full tour loads nothing, Back, closed consoles paused, Helm flies on, Reset demo, linked consoles
 node tests/quick-switch.cjs         # the menu's quick switch (divisions, overlay, every page)
-node --test tests/fullscreen-wiring.test.cjs  # every demo page loads the menu's Enter Fullscreen script
-DEMO_MOUNT=/ShipSimDemo VIEWPORTS=960x600,1280x800 node tests/fullscreen-menu.cjs  # Enter/Exit Fullscreen in every menu: one tap, Back, refusal, no API, quick switch
+node --test tests/fullscreen-wiring.test.cjs  # every console loads the menu's fullscreen script (the app's own version)
+VIEWPORTS=960x600,1280x800 node tests/fullscreen-menu.cjs  # Enter/Exit Fullscreen in every menu: one tap, Back, refusal, no API, stays on across a quick switch
 node tests/demo-combat.cjs          # every menu's Critical damage: components' critical effects and station shields, shared by every tab
 node tests/weapons-fire.cjs         # the demo's combat: the engagement on the weapon scopes, Fighter and the View Screen; Helm's and Navigation's enemy ship
-DEMO_MOUNT=/ShipSimDemo VIEWPORTS=960x600,1280x800,1180x820,1024x768 node tests/pwa-journeys.cjs  # the installable app: picker → every demo → back, reload, unknown /app/ address
-DEMO_MOUNT=/ShipSimDemo VIEWPORTS=960x600,1280x800 node tests/pwa-back-control.cjs  # ‹ Stations in the app only (standalone, fullscreen app window); not in F11 or Fullscreen API tabs; links stay in the window
+VIEWPORTS=960x600,1280x800,1180x820,1024x768 node tests/pwa-journeys.cjs  # the installable app: picker → every demo → back, reload, unknown /app/ address
+VIEWPORTS=960x600,1280x800 node tests/pwa-back-control.cjs  # ‹ Stations on every console; links stay in the window; app windows (standalone, fullscreen)
 node tests/pwa-installability.cjs   # /app/ installable and fullscreen, demos and the public root are not
 node tests/pwa-offline.cjs          # full preload, then a cold start with no server (Chromium)
 node tests/pwa-update.cjs           # a new deployment: Update, only changed files download
@@ -108,10 +234,4 @@ VIEWPORTS=960x600,1280x800 node tests/pwa-tablet-fit.cjs  # report: which demos 
 FIT_STRICT=1 VIEWPORTS=960x600,1280x800 node tests/pwa-tablet-fit.cjs  # the same, failing on any demo that does not fit
 ```
 
-The browser tests serve this folder themselves and run in Chromium and WebKit. The real app-window cases in `pwa-back-control.cjs` open headful Chromium windows (`STANDALONE=0` skips them). Set `ENGINES=chromium` to run one engine, `PLAYWRIGHT_MODULE` to use another Playwright installation, and `DEMO_BASE` to test an already running server.
-
-The plain HTML and CSS are edited directly here. The weapon pages use compiled Angular assets built from `demo-app/`. Avoid overwriting the published repository with an older wholesale export.
-
-## Weapon demo builds
-
-The editable `demo-app/` workspace is private. It is tracked in the simulator repository and must not be copied to the published demo repository, which ignores it. On the maintainer machine, `node scripts/build-weapons.cjs` produces the minified production bundles and updates the public entry pages. No source maps are published. Browser JavaScript remains inspectable despite minification.
+The browser tests serve this folder themselves under `/ShipSimDemo` (as GitHub Pages does; `DEMO_MOUNT` changes it) and run in Chromium and WebKit. An old console address in a test (`open('/Battery/')`) opens its route in the app (`/app/#/battery`) and waits until the console has started; service workers are blocked unless a test asks for them. The real app-window cases in `pwa-back-control.cjs` open headful Chromium windows (`STANDALONE=0` skips them). Set `ENGINES=chromium` to run one engine, `PLAYWRIGHT_MODULE` to use another Playwright installation, and `DEMO_BASE` to test an already running server.

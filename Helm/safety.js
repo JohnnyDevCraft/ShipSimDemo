@@ -1,1 +1,0 @@
-function approachCap(n){return n<=.500001?0:n<=1?10:n<=10?25:n<=50?50:100}function segmentEntry(n,r,l,p){const t=n.x-l.x,u=n.y-l.y,o=r.x-n.x,y=r.y-n.y,x=o*o+y*y,s=t*t+u*u-p*p;if(s<0)return 0;if(x===0)return null;const f=2*(t*o+u*y),c=f*f-4*x*s;if(c<0)return null;const i=(-f-Math.sqrt(c))/(2*x);return i>=0&&i<=1?i:null}

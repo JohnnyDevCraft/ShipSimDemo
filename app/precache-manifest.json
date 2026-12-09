@@ -1,575 +1,130 @@
 {
- "version": "bce6d08e43fde89bea89a30ec8920e5f1b2e8da94d34104951172b65db5e612d",
- "core": [
-  {
-   "url": "/ShipSimDemo/Assets/audio/hull-hit.wav",
-   "sha256": "68f63e121736edac6bd7b70b1a455910ec75048da5b3796ff0572ccac6008b4a",
-   "bytes": 123522
-  },
-  {
-   "url": "/ShipSimDemo/Assets/audio/shield-hit.wav",
-   "sha256": "870bff3f8345aacc1c30986ffc2f74dc8c009e611a16afddc7682c908b398662",
-   "bytes": 61782
-  },
-  {
-   "url": "/ShipSimDemo/Assets/star-top.png",
-   "sha256": "5bcd14714e02bbfd5b3c3045839552820aa8d21974448547e0befecc78dc3f40",
-   "bytes": 1346853
-  },
-  {
-   "url": "/ShipSimDemo/Assets/yellow_star.glb",
-   "sha256": "6d897e7424c69ca6a54187573940136b289ec4fc4f210e14d92edff93c71725d",
-   "bytes": 770816
-  },
-  {
-   "url": "/ShipSimDemo/Battery/battery.js",
-   "sha256": "3b6bbe7addc6cd965fe98164181623cbdd4db0f3829b334d7d37f8734074db81",
-   "bytes": 11871
-  },
+ "version": "2ad0f9f8a3083311c45686e5b6da555c2fbb9bcba5188ff9b3b6895dc8c844e3",
+ "shell": [
   {
    "url": "/ShipSimDemo/Battery/index.html",
-   "sha256": "6f64fa9fe5851eb823636b9b5e900e38e43af246d09325a599f5e4d10d144f1e",
-   "bytes": 15815
-  },
-  {
-   "url": "/ShipSimDemo/Battery/styles.css",
-   "sha256": "2bb70fff6ebcc284fc166b7392a969609dddc5ba79c2bfcd7a0e26de056901ba",
-   "bytes": 10568
-  },
-  {
-   "url": "/ShipSimDemo/CargoBay/cargobay.js",
-   "sha256": "5a698638a94bd44d94ce78ed090d9c1f890676d7a1cce84496d26ab83b0fc7d3",
-   "bytes": 26515
+   "sha256": "d28117f330fab7a1a4aa6bccdfaa0f5ceb6a97fcaad2c400e45616867ab82c0d",
+   "bytes": 604
   },
   {
    "url": "/ShipSimDemo/CargoBay/index.html",
-   "sha256": "edb9082ce6385a0c3f486d37a41cc4c0f9a302c847e23a55c92935179528b0f7",
-   "bytes": 12460
-  },
-  {
-   "url": "/ShipSimDemo/CargoBay/styles.css",
-   "sha256": "849c5db6534bc892fbe9dddc651a8c56c977fce5a824002411740c467979c4cc",
-   "bytes": 14149
-  },
-  {
-   "url": "/ShipSimDemo/Command/command.js",
-   "sha256": "6afc76edcc5183dbf3bae48984319ed79ab6a38813ae842394d669ce3313a36c",
-   "bytes": 16373
+   "sha256": "4d37a0ebdeb81c1dfec117fd17a5406c10ac3e07a0901bf45fb1605ee41da202",
+   "bytes": 602
   },
   {
    "url": "/ShipSimDemo/Command/index.html",
-   "sha256": "80e8a8eee02ac14cfe5bd56c2c24388829104595b3518e793ca03e2ea9dce049",
-   "bytes": 12441
-  },
-  {
-   "url": "/ShipSimDemo/Command/styles.css",
-   "sha256": "bcdb3eb91c2e5898c5b59bb6025da49102d43afa02f21610435091d2e0a675d1",
-   "bytes": 24104
-  },
-  {
-   "url": "/ShipSimDemo/Communications/comms.js",
-   "sha256": "858811fbf65ed86d3f5132b927efc9501089c96b1bfec48bcff273866a9651a3",
-   "bytes": 58672
-  },
-  {
-   "url": "/ShipSimDemo/Communications/gto-data.js",
-   "sha256": "6825633eb075c864b87588dd87bccf3a0699a4be91ee1fd27844dfe92fd03c44",
-   "bytes": 121475
+   "sha256": "d78f3f8716b6e0b1783f42d83b8285434667c7de490971a6488a79aaea611810",
+   "bytes": 604
   },
   {
    "url": "/ShipSimDemo/Communications/index.html",
-   "sha256": "386ec5582cf7b53a269e33258921c138894aa037fb33c2eecff19735f51f7a32",
-   "bytes": 19090
-  },
-  {
-   "url": "/ShipSimDemo/Communications/styles.css",
-   "sha256": "2486ec442177b14de6d412fc4b8b955d945253beb999d00fae05ff001b55429e",
-   "bytes": 21771
-  },
-  {
-   "url": "/ShipSimDemo/Communications/view-screen-discovery.md",
-   "sha256": "c629bda7c6299d00189c32319e5dedb271efc75eeb06fd39413a707d2fd65405",
-   "bytes": 952
-  },
-  {
-   "url": "/ShipSimDemo/Docking/docking.js",
-   "sha256": "3b7e020c647a36c7df4156f91d951c091b35e8a226efd91d3d263598f10b927b",
-   "bytes": 18918
+   "sha256": "69c02d6ef50f9a57a7ccfa1bb63920bb2bab7943f476b912001904f64a994918",
+   "bytes": 639
   },
   {
    "url": "/ShipSimDemo/Docking/index.html",
-   "sha256": "f5f4ac33511a1ec2d828e468ddde9345c84d4587a57d1340d28310e79658c61b",
-   "bytes": 12925
-  },
-  {
-   "url": "/ShipSimDemo/Docking/styles.css",
-   "sha256": "19d9b0f21663f9ce06b2f2cc1804d4959ab2b6683787705f48a607cab076af52",
-   "bytes": 10630
-  },
-  {
-   "url": "/ShipSimDemo/DotBay/dotbay.js",
-   "sha256": "8ae35e6db927f1fcd6627e6837278e71d63b3682a6107fec2f9db8d91fd59bee",
-   "bytes": 21635
+   "sha256": "de276a0dca2f2d26fb0ef9549337f0ab13df9a30396a2dfc93fb21acfc505b9a",
+   "bytes": 604
   },
   {
    "url": "/ShipSimDemo/DotBay/index.html",
-   "sha256": "90bc7f4acdd8faf171e588e7353f6cc86cd7a33d3c876f1ba4a7a2de0ae44430",
-   "bytes": 10360
-  },
-  {
-   "url": "/ShipSimDemo/DotBay/styles.css",
-   "sha256": "b7f8202241aa8b37fb83df4615fc2c9c60f6b2e823e6bf8f7183a7c2292f76f5",
-   "bytes": 14017
-  },
-  {
-   "url": "/ShipSimDemo/Fighter/discovery.md",
-   "sha256": "d1a6a677de5ba0fc6f2af516ebee4c5325d7379380496b85c5e4f2b7eca28125",
-   "bytes": 7106
-  },
-  {
-   "url": "/ShipSimDemo/Fighter/fighter.js",
-   "sha256": "f763506699382c6bbf61a4c1dbf882901fa36c36a5b0cc03409539c27e382963",
-   "bytes": 48191
+   "sha256": "80312eeee4d6960af50988591daf3daee6cab5394b0cd744ab4e55cbb16da6b6",
+   "bytes": 600
   },
   {
    "url": "/ShipSimDemo/Fighter/index.html",
-   "sha256": "b08e43be5b75fb1d1f5cb2bf4abd03a15e12892f99a2929c716964311aa7ed1d",
-   "bytes": 21141
-  },
-  {
-   "url": "/ShipSimDemo/Fighter/styles.css",
-   "sha256": "f6e5c95ec2435c635d49465f38b7a6cfd19308a18eac781f68046c3d894cf7f2",
-   "bytes": 19706
-  },
-  {
-   "url": "/ShipSimDemo/Helm/assets/earth-orbital-top.png",
-   "sha256": "df71933a1c652a1a167796bccb1f7cd5345c85b450a0a2e95e0ea2c92afba65a",
-   "bytes": 1133667
-  },
-  {
-   "url": "/ShipSimDemo/Helm/assets/terran-escort-top.png",
-   "sha256": "99e39a6eefa828cd058fd509b3cc9db3e27e827fa48715d7424783413193bbf4",
-   "bytes": 605208
-  },
-  {
-   "url": "/ShipSimDemo/Helm/helm.css",
-   "sha256": "d9b6a677a566cdbf2d848dfe66e38dbe8b7bdcf8dd0250a1712fe400e1e2a350",
-   "bytes": 34779
-  },
-  {
-   "url": "/ShipSimDemo/Helm/helm.js",
-   "sha256": "37ddf65d4034bc90bf7ef82bb92cc386d901ff7602b2b1081ced7d28b88283d9",
-   "bytes": 85073
+   "sha256": "cf0d1884fb5ffa35160c4c2ffdeddc5c8dd6caf66ee12d0a823da326f48b7593",
+   "bytes": 604
   },
   {
    "url": "/ShipSimDemo/Helm/index.html",
-   "sha256": "cc075e8143cf76266356e113d2ae707819ea681c921fc98e775e36d7dc973741",
-   "bytes": 22415
-  },
-  {
-   "url": "/ShipSimDemo/Helm/safety.js",
-   "sha256": "da6a6f162453a1ded80c645897ebcc547a72a46b053446896fd54244f031112d",
-   "bytes": 321
-  },
-  {
-   "url": "/ShipSimDemo/Helm/styles.css",
-   "sha256": "7d615526338d8258f9f415ea14cea11e73e8423c6fa6ddd0c59bd03e5546af43",
-   "bytes": 12763
+   "sha256": "643ff4f4a99a05edb31be2feb5771523ba0a0f166943972e45b0685b36840810",
+   "bytes": 589
   },
   {
    "url": "/ShipSimDemo/LifeSupport/index.html",
-   "sha256": "cfec40d4b688189a1ecb6dc6e1b6ab1e7fdcdb4bfe5cd27bcdfa1f4427213adf",
-   "bytes": 13438
-  },
-  {
-   "url": "/ShipSimDemo/LifeSupport/lifesupport.js",
-   "sha256": "15dd7fa07128e5187bc2e95977b2ad11052f27676ba21263dbaeb1f17b7512a6",
-   "bytes": 12635
-  },
-  {
-   "url": "/ShipSimDemo/LifeSupport/styles.css",
-   "sha256": "88342f18310e9251dcd2c608dbefa91455a030e862310aa5776c03a58dfe643b",
-   "bytes": 11249
+   "sha256": "3ba04240d7c15921d1143fffddde60ad16fbf6c24a87de83d0493b9dbe1a9d09",
+   "bytes": 625
   },
   {
    "url": "/ShipSimDemo/Navigation/index.html",
-   "sha256": "b16e53f4461bd8d69500b674cd10aac5ae2eae33e5e66615c3643f18b52c5ad5",
-   "bytes": 14054
-  },
-  {
-   "url": "/ShipSimDemo/Navigation/navigation.js",
-   "sha256": "85fdc71748783626e251cd661c2d06828a61643d251efa518240a5aedd69c92e",
-   "bytes": 31817
-  },
-  {
-   "url": "/ShipSimDemo/Navigation/styles.css",
-   "sha256": "7f3d94047992ffedc250b1095d44ea149c9f5c197ecade035efddcd9bc514455",
-   "bytes": 7078
+   "sha256": "e533702e7ae3d77f09e56b8900353653fe886fd0e5e91e27abafa741bec77e6e",
+   "bytes": 619
   },
   {
    "url": "/ShipSimDemo/PhaseCannon/index.html",
-   "sha256": "7145163a9d752fa2329fd163f6ea65b805c4669b301c979c933462be58f21ff9",
-   "bytes": 14646
+   "sha256": "5722d8531de38aa43ee5835301c1f37017317fadd6695f730f61aa5bd3f76990",
+   "bytes": 632
   },
   {
    "url": "/ShipSimDemo/PhaserArray/index.html",
-   "sha256": "214ee5629dfc36f2cca072583434a3fc4eaec8aa00059cc1a6e6a2419500d7f3",
-   "bytes": 13725
+   "sha256": "f463a803fff9e0ca7f171c671106e59a24ad27a2bde74ae01b4e9dc94065a47c",
+   "bytes": 632
   },
   {
    "url": "/ShipSimDemo/PowerDistribution/index.html",
-   "sha256": "d64e3bd8542bf988b9723ffcc23c46bb8d73e903d49382dcfeb408547e915ccb",
-   "bytes": 12338
-  },
-  {
-   "url": "/ShipSimDemo/PowerDistribution/power.js",
-   "sha256": "dc8240e75974b8ab807d8f3c5f07c5f58059419bd35c91403d16e62c74dabd28",
-   "bytes": 16076
-  },
-  {
-   "url": "/ShipSimDemo/PowerDistribution/styles.css",
-   "sha256": "88a8ab6ed5f0e4cea5c242ba47f126b49661c80133dc84afb48c6d86c34076c1",
-   "bytes": 16276
-  },
-  {
-   "url": "/ShipSimDemo/Reactor/helm-theme.css",
-   "sha256": "e31ccd9a946387110590861d937ec3df951f1973e68fb1d0887dce9a20cf5e14",
-   "bytes": 10076
+   "sha256": "73b3674c9abea43a0860e640c859fc99fb44e354a2308d850ebdc20f1233838c",
+   "bytes": 647
   },
   {
    "url": "/ShipSimDemo/Reactor/index.html",
-   "sha256": "8faf85761cc7535f57b0a3077315919c0d3bca45a4b3e02bb84fc7d0e0012166",
-   "bytes": 16529
-  },
-  {
-   "url": "/ShipSimDemo/Reactor/reactor.js",
-   "sha256": "12afe22610cdfbfbfa30ed0a07bcee614bed84ae83d9011111cc267ffa3d523b",
-   "bytes": 26210
-  },
-  {
-   "url": "/ShipSimDemo/Reactor/styles.css",
-   "sha256": "a8d952a1bd5fabed84899c07d9223495f95001d21f76925b21c7ccb9a4b2fd84",
-   "bytes": 11783
-  },
-  {
-   "url": "/ShipSimDemo/Science/discovery.md",
-   "sha256": "9e345994bd34ad3ea9b9ed898aee85969800727d83615762d1c259a83ea0cd48",
-   "bytes": 264
+   "sha256": "01d2a265ea416d11808c7c93b508674344c30aa6e19c2fe73915d3e3b070188e",
+   "bytes": 604
   },
   {
    "url": "/ShipSimDemo/Science/index.html",
-   "sha256": "d768b3efb12e7994632e527369a9fd126c206c9773464281eca98bd6efb3482c",
-   "bytes": 16990
-  },
-  {
-   "url": "/ShipSimDemo/Science/library-data.js",
-   "sha256": "c1718afc4dae4b1497c6fe41b560533329ede7570da79fbbfd477007b597f2bc",
-   "bytes": 22457
-  },
-  {
-   "url": "/ShipSimDemo/Science/library-records.js",
-   "sha256": "c230c154b8d6aeaf8026f4a962b79e88778fe6037eb344341094658a319d2b94",
-   "bytes": 166686
-  },
-  {
-   "url": "/ShipSimDemo/Science/library-view.js",
-   "sha256": "efe736493ddc5e8c6e9195340bd460e87976067476f0e74aa186d221589a1a33",
-   "bytes": 3234
-  },
-  {
-   "url": "/ShipSimDemo/Science/model-view.js",
-   "sha256": "bf4683db346191d0d20792390371b024d83d433a2836774df9aa848ecb4c125c",
-   "bytes": 663341
-  },
-  {
-   "url": "/ShipSimDemo/Science/probe-view.js",
-   "sha256": "ac83e460de7dc82595e3f0d00c698939fd46cd2f8b17d4289116a51f0835a911",
-   "bytes": 7912
-  },
-  {
-   "url": "/ShipSimDemo/Science/science.js",
-   "sha256": "bb9c9f3834b167cba08465d517c7c2f68dc4ddf351b697ca38c9721c8ba896e8",
-   "bytes": 16234
-  },
-  {
-   "url": "/ShipSimDemo/Science/styles.css",
-   "sha256": "64200f94125034d179f5c3cbe080ccbcbcad0a9a877bf87ea244e583479be7c3",
-   "bytes": 34185
-  },
-  {
-   "url": "/ShipSimDemo/Shared/app-shell.js",
-   "sha256": "9d9e3e95f247ed7049ba46fce65253993221672440798f7b1827a450aa20e137",
-   "bytes": 4356
-  },
-  {
-   "url": "/ShipSimDemo/Shared/console-ui.js",
-   "sha256": "5147bbcca40ea9c83cb9bf22438690f1c66b65638ce0b89468fae31bdfccde1d",
-   "bytes": 12365
-  },
-  {
-   "url": "/ShipSimDemo/Shared/console.css",
-   "sha256": "9b05e951125b14db54f0a34c7393ec22cb70feaf77bcd7cce2f67aca0e5fd04c",
-   "bytes": 23611
-  },
-  {
-   "url": "/ShipSimDemo/Shared/demo-battle.js",
-   "sha256": "4294f807b02d37e67eac6f52bd9e22988123c33b9a7b6f9d7350eea80f3eda16",
-   "bytes": 18426
-  },
-  {
-   "url": "/ShipSimDemo/Shared/demo-combat.js",
-   "sha256": "99b9e9a42e1d634d8cdd42f9c7b29406a2f072302da26ee00f55e90289de8057",
-   "bytes": 8939
-  },
-  {
-   "url": "/ShipSimDemo/Shared/demo-sound.js",
-   "sha256": "659e1b07dac9a32f91ce541bdcd033f2abbfc4c0efe6ffceb83b5e693c002648",
-   "bytes": 1566
-  },
-  {
-   "url": "/ShipSimDemo/Shared/dot-bay-report.js",
-   "sha256": "3f4c08546271c5275b06b0a76fdd0845b88602d842cab60e070615946b1172a2",
-   "bytes": 1692
-  },
-  {
-   "url": "/ShipSimDemo/Shared/energy-weapon.css",
-   "sha256": "96f56abed96ff8739b16a519e83f2b83c0a6b3b0d818628d625a25b0ba9d65b9",
-   "bytes": 2447
-  },
-  {
-   "url": "/ShipSimDemo/Shared/energy-weapon.js",
-   "sha256": "90c7d0d29244c27f7a57ee7018747f6eae24dfd1f90efe4732e51c22026113c0",
-   "bytes": 10949
-  },
-  {
-   "url": "/ShipSimDemo/Shared/fullscreen.js",
-   "sha256": "7a3453d8a9f18966a8e467445cc6a7afc10edf41bded80bacca93a8ba061e898",
-   "bytes": 4984
-  },
-  {
-   "url": "/ShipSimDemo/Shared/game-pad.css",
-   "sha256": "d8a553da3499e99425bd116b4f6c91650ce8aea7b0c52ff62dd4e17610d86c62",
-   "bytes": 1956
-  },
-  {
-   "url": "/ShipSimDemo/Shared/game-pad.js",
-   "sha256": "6e459cfd28cafd6e51938d159d95232e33fb1a4ba80ad802e4c92258b7c75c5d",
-   "bytes": 5750
-  },
-  {
-   "url": "/ShipSimDemo/Shared/habitability.js",
-   "sha256": "426be7fdc88a808d7b666c9fff661fbb96b430578d7bd37f375c25ab1c5e8bb6",
-   "bytes": 2773
-  },
-  {
-   "url": "/ShipSimDemo/Shared/nav-computer.js",
-   "sha256": "cf23eb50fe8171a9cdecb7f9c4e1d168b5fd6574022bc55947c1b52c90b0ca69",
-   "bytes": 3690
-  },
-  {
-   "url": "/ShipSimDemo/Shared/nav-world.js",
-   "sha256": "8082c5007f6829f49cd1579d58a80d313adb9239b67e2f3db2a28b0932ce8b3a",
-   "bytes": 7917
-  },
-  {
-   "url": "/ShipSimDemo/Shared/quick-switch.js",
-   "sha256": "f21bc95f81977465ac403ee5b3f69eff3c77301a5c98ef71904d53db5370e28d",
-   "bytes": 6318
-  },
-  {
-   "url": "/ShipSimDemo/Shared/scene.js",
-   "sha256": "e16ab4259fbe7bb35b1e851d30f4e05a9755f9a195ce59302db2372211bfd8c9",
-   "bytes": 617259
-  },
-  {
-   "url": "/ShipSimDemo/Shared/science-sim.js",
-   "sha256": "f6798eb07eef35b13f42aacd534e7adb9c473eca7c7f4cf14c00ba769886b010",
-   "bytes": 18003
-  },
-  {
-   "url": "/ShipSimDemo/Shared/scope.css",
-   "sha256": "7692b73c60d2f167fa55ff8e4f066fe85de1b80ca109d0187c2656ad6aaba934",
-   "bytes": 12930
-  },
-  {
-   "url": "/ShipSimDemo/Shared/scope.js",
-   "sha256": "4fa69fc02e029bcd954688c00ece3b646f23bce5997a9fb785121186cefcaa73",
-   "bytes": 44403
-  },
-  {
-   "url": "/ShipSimDemo/Shared/selected-destination.js",
-   "sha256": "f491a1634c08839889e44c75179c518c38a470928c4884ac71ee83d5fb8c011c",
-   "bytes": 2633
-  },
-  {
-   "url": "/ShipSimDemo/Shared/signal-match.js",
-   "sha256": "3d15608da7fbfd4850660e78a82d34112f8e50ec15a6a35193454b29d21dd1c3",
-   "bytes": 11781
-  },
-  {
-   "url": "/ShipSimDemo/Shared/space-dust.js",
-   "sha256": "31c8b47b7afd488811e0219c46ddf02bf2b10df0e70fdd474ad7a8e35140e555",
-   "bytes": 2189
-  },
-  {
-   "url": "/ShipSimDemo/Shared/star-field.js",
-   "sha256": "39b441de800797baf11204260a75b9e05920323c07f978b14a3a043b15fc9c9a",
-   "bytes": 3425
-  },
-  {
-   "url": "/ShipSimDemo/Shared/track-pilot.js",
-   "sha256": "5f744b89f474e09f5a7d09216386c0a1427bc7724de91ac3f141411fe9c5fa92",
-   "bytes": 2395
-  },
-  {
-   "url": "/ShipSimDemo/Shared/view-screen-settings.js",
-   "sha256": "723c21b6942f393fd75e027a506ff46c479b02fa69505f4d476ffe2f264ddae3",
-   "bytes": 2844
-  },
-  {
-   "url": "/ShipSimDemo/Shared/weapons-fire.js",
-   "sha256": "6f29447889174d964610081592ae2ef5b3fe679ab38ab379837815283a3c65c8",
-   "bytes": 5993
+   "sha256": "7cf60fc789468915d4c703f028dae8db00efd5546c13775489cec6bfd9da39a7",
+   "bytes": 604
   },
   {
    "url": "/ShipSimDemo/Shields/index.html",
-   "sha256": "58a621de3ad2e1944d8c8d45985a20bdc265f8a9879e1808beb653f1015049c7",
-   "bytes": 11425
-  },
-  {
-   "url": "/ShipSimDemo/Shields/shields.js",
-   "sha256": "e9d16616e71d6dcfca49681b6eee1fb6949e36e7df293e357c4a4550a8b607b1",
-   "bytes": 21683
-  },
-  {
-   "url": "/ShipSimDemo/Shields/styles.css",
-   "sha256": "8bdb44163b03355494b55d6cd31814993052fd505f4d5c3247d7a5113eeea9ec",
-   "bytes": 12283
-  },
-  {
-   "url": "/ShipSimDemo/TacticalOfficer/camera.js",
-   "sha256": "4f90879db6e6594d8486a04d7fbbdcd5602df8893edb2bce73367041802d5605",
-   "bytes": 2931
+   "sha256": "92f64b0c4ed77fe71d563e4296b744f5d576f87ebbc870c1581bae1859604ed2",
+   "bytes": 610
   },
   {
    "url": "/ShipSimDemo/TacticalOfficer/index.html",
-   "sha256": "b502497d9200ade3c684178eea3f7f6cec4cf1a0a114e91a739de490b9b8544a",
-   "bytes": 24119
-  },
-  {
-   "url": "/ShipSimDemo/TacticalOfficer/styles.css",
-   "sha256": "468c997e07a2d1e6cfaf497dd38932090f457bfb31be2f0086cf5a4cd1ed652c",
-   "bytes": 26381
-  },
-  {
-   "url": "/ShipSimDemo/TacticalOfficer/tactical.js",
-   "sha256": "9af52a0fd1936df3138fb5361764a0c7f326633e85810a696af44e1be2d699ec",
-   "bytes": 64685
-  },
-  {
-   "url": "/ShipSimDemo/TorpedoAssembly/assembly.js",
-   "sha256": "41d1ade0a2c083710c650a43f134489d1967c3fe77e498cc38ebb0fb51ae1ae2",
-   "bytes": 37263
+   "sha256": "07d21c232cab9485bb6d52bd37c5ec3453b62e961288d3b1fc28db6b57a0a0f9",
+   "bytes": 645
   },
   {
    "url": "/ShipSimDemo/TorpedoAssembly/index.html",
-   "sha256": "355ddb6f9b4787e5fcecf5e38dbfc61a915006a8483a5f75b840f806ee827c12",
-   "bytes": 25448
-  },
-  {
-   "url": "/ShipSimDemo/TorpedoAssembly/styles.css",
-   "sha256": "ab48d0e313bb77665053991626cc9b5baaead5e0067d1adb92028fa2cf2f47aa",
-   "bytes": 21537
+   "sha256": "4642653bd1abad2bc5aa0bbf81242401f4e436bc5cfecc69d36e5037df71dd4c",
+   "bytes": 645
   },
   {
    "url": "/ShipSimDemo/TorpedoLaunch/index.html",
-   "sha256": "6fa014e849c95b5be6b286c95d5f62f07681a66bab5813ae0a971f8d436b0f2e",
-   "bytes": 15238
-  },
-  {
-   "url": "/ShipSimDemo/TorpedoLaunch/launch.js",
-   "sha256": "f7e8788a054f2e82aa55ce993067025ac189fa288025c7ef6e2cd4e53042ec5c",
-   "bytes": 11328
-  },
-  {
-   "url": "/ShipSimDemo/TorpedoLaunch/styles.css",
-   "sha256": "d346761ca9684d7c53da29071f5ead870e7abff840886ad5a549711cc7b00886",
-   "bytes": 4173
-  },
-  {
-   "url": "/ShipSimDemo/TractorBeam/discovery.md",
-   "sha256": "8d9930f4a909fb3185cabcff027eba2aa2351b7d8f264eba82b99d4c24c038d3",
-   "bytes": 5519
+   "sha256": "b60ba60d1630988b7f57d5a811a3bcb38c853f83f966a9a31ae49c390d1e30d9",
+   "bytes": 635
   },
   {
    "url": "/ShipSimDemo/TractorBeam/index.html",
-   "sha256": "c1124069c14493574c6bf1d5e99d380f55f3cafc3143ccdf9b20a2980eca8e7a",
-   "bytes": 11605
-  },
-  {
-   "url": "/ShipSimDemo/TractorBeam/styles.css",
-   "sha256": "c3c8f4eb628381167dfba09dd325f80acc37aa6a41fc1d6ae75f969f3d259cf7",
-   "bytes": 9560
-  },
-  {
-   "url": "/ShipSimDemo/TractorBeam/tractor.js",
-   "sha256": "3f243bc77248f98b80737865fb12bcdc5ab39301680086b372c2a93908e81cd5",
-   "bytes": 25666
-  },
-  {
-   "url": "/ShipSimDemo/Transporter/discovery.md",
-   "sha256": "f7f7efb08e2a7fe16708419cad7648ec3b4d133dd74e0956562922932033a96f",
-   "bytes": 8860
+   "sha256": "b0d96956734499448fffbe76c1d47f259be0439b87fbdd44b2dbc0b4a7f503df",
+   "bytes": 625
   },
   {
    "url": "/ShipSimDemo/Transporter/index.html",
-   "sha256": "9143a28d4b75774eed7aee41659b14bf10ddcf9fd48d476d1db64ec3c9388a96",
-   "bytes": 19268
-  },
-  {
-   "url": "/ShipSimDemo/Transporter/styles.css",
-   "sha256": "2f7de5cf92159e0491683f618492cc6b8ded6d345bb828afc4fb60c398fbdb79",
-   "bytes": 18169
-  },
-  {
-   "url": "/ShipSimDemo/Transporter/transporter.js",
-   "sha256": "7b455460570668f6cd045ebb242f6a52365a016d368c2c30a24be4fc01201e04",
-   "bytes": 35564
+   "sha256": "9cd901e90bc191edfa0d214be4f239952ae84b1e876b9c947c6243ba8e341b0b",
+   "bytes": 624
   },
   {
    "url": "/ShipSimDemo/ViewScreen/index.html",
-   "sha256": "036bfc56acdcd2efae9e07a04dd1803610e66ff254cd32b979907cd60ef23f7a",
-   "bytes": 10361
-  },
-  {
-   "url": "/ShipSimDemo/ViewScreen/styles.css",
-   "sha256": "d3a79ac9c9437cc950bb36032a80012217e6864c9db54004609842e71a1baae6",
-   "bytes": 6964
-  },
-  {
-   "url": "/ShipSimDemo/ViewScreen/view.js",
-   "sha256": "ab29c8a98d6e8254b3f1668fa368ba571af54a5f101fadf327aa984152952687",
-   "bytes": 33890
-  },
-  {
-   "url": "/ShipSimDemo/WarpField/discovery.md",
-   "sha256": "47d9f7c9f371a83797d6447d40276c3b27bed76e073e907b362bb7926e78cb28",
-   "bytes": 3359
+   "sha256": "7efedd1995fea1b9219cc6b1170b9559107dfb1cf008920de8a0c54478508b7d",
+   "bytes": 612
   },
   {
    "url": "/ShipSimDemo/WarpField/index.html",
-   "sha256": "386197971bd9a16006a537015b8e190a6166d3c8b4ff9333ae2826194b3254f9",
-   "bytes": 11785
+   "sha256": "e145a64a547949fdcf5e70e616a0a3dc8d8c8dee1bf3818d4f4ca453e57def8b",
+   "bytes": 615
   },
   {
-   "url": "/ShipSimDemo/WarpField/styles.css",
-   "sha256": "4c55d492bfb5875af5aefdd6a0de4c16905da63d77905c178f5e310c58d38b18",
-   "bytes": 13567
+   "url": "/ShipSimDemo/Weapons/index.html",
+   "sha256": "07d21c232cab9485bb6d52bd37c5ec3453b62e961288d3b1fc28db6b57a0a0f9",
+   "bytes": 645
   },
   {
-   "url": "/ShipSimDemo/WarpField/warpfield.js",
-   "sha256": "314cb3565e3cfb8051fd014c7a16310a0f5369e105448a7fd776d32f8b5ac66a",
-   "bytes": 19980
+   "url": "/ShipSimDemo/app/console.css",
+   "sha256": "9b05e951125b14db54f0a34c7393ec22cb70feaf77bcd7cce2f67aca0e5fd04c",
+   "bytes": 23611
   },
   {
    "url": "/ShipSimDemo/app/icons/apple-touch-icon-180.png",
@@ -593,13 +148,13 @@
   },
   {
    "url": "/ShipSimDemo/app/index.html",
-   "sha256": "449a1161c2cf2924a41f8eff7646c405847cecf60291666aa875f065c0cfb023",
-   "bytes": 1088
+   "sha256": "a67211fbc5ef5ba6104ebb0a4d9c448ca8e8c301adf7a171393fb34ccb918947",
+   "bytes": 1095
   },
   {
-   "url": "/ShipSimDemo/app/main-K5GBYQ4L.js",
-   "sha256": "3d3e572f6a1bdb4efe96530e83af69434054454e70dc88784d9ec9d4f39898f0",
-   "bytes": 231570
+   "url": "/ShipSimDemo/app/main-3FGQLQWZ.js",
+   "sha256": "d18076c5ab28f83904065ddc1e43e8770400d80369e2b0a39b0d196e5852b14b",
+   "bytes": 272692
   },
   {
    "url": "/ShipSimDemo/app/manifest.webmanifest",
@@ -607,14 +162,9 @@
    "bytes": 699
   },
   {
-   "url": "/ShipSimDemo/app/styles-6AAWYITL.css",
-   "sha256": "9d7b37b7da4ca9f49af942203de076d1c0131c5931a52421b0841073b03033ab",
-   "bytes": 36
-  },
-  {
-   "url": "/ShipSimDemo/brand/xelseor-emblem.png",
-   "sha256": "ee9a7471d42aba59c2f0e6ca19414d97e29bcbe56ab85847c764f881e22ec3b0",
-   "bytes": 30000
+   "url": "/ShipSimDemo/app/styles-LMBKBSO3.css",
+   "sha256": "98e72cbd667d7ca94bd9f41d60f0d9442b81d7dc4616d0f959fa92d5e9fb3179",
+   "bytes": 107
   },
   {
    "url": "/ShipSimDemo/favicon.ico",
@@ -623,31 +173,188 @@
   },
   {
    "url": "/ShipSimDemo/index.html",
-   "sha256": "e1f4e62e89c2f0b0e18a29beb6b8169388da6bec3fb0804690e0c9d7660a7bc4",
-   "bytes": 7376
+   "sha256": "4948a0f6adb5b2c990c3e92f8da33325d98c0406f2521ab92ac736b8e40efdf1",
+   "bytes": 551
+  }
+ ],
+ "station": [
+  {
+   "url": "/ShipSimDemo/Assets/star-top.png",
+   "sha256": "5bcd14714e02bbfd5b3c3045839552820aa8d21974448547e0befecc78dc3f40",
+   "bytes": 1346853
+  },
+  {
+   "url": "/ShipSimDemo/Communications/view-screen-discovery.md",
+   "sha256": "c629bda7c6299d00189c32319e5dedb271efc75eeb06fd39413a707d2fd65405",
+   "bytes": 952
+  },
+  {
+   "url": "/ShipSimDemo/Fighter/discovery.md",
+   "sha256": "d1a6a677de5ba0fc6f2af516ebee4c5325d7379380496b85c5e4f2b7eca28125",
+   "bytes": 7106
+  },
+  {
+   "url": "/ShipSimDemo/Helm/assets/earth-orbital-top.png",
+   "sha256": "df71933a1c652a1a167796bccb1f7cd5345c85b450a0a2e95e0ea2c92afba65a",
+   "bytes": 1133667
+  },
+  {
+   "url": "/ShipSimDemo/Helm/assets/terran-escort-top.png",
+   "sha256": "99e39a6eefa828cd058fd509b3cc9db3e27e827fa48715d7424783413193bbf4",
+   "bytes": 605208
+  },
+  {
+   "url": "/ShipSimDemo/Science/discovery.md",
+   "sha256": "9e345994bd34ad3ea9b9ed898aee85969800727d83615762d1c259a83ea0cd48",
+   "bytes": 264
+  },
+  {
+   "url": "/ShipSimDemo/TractorBeam/discovery.md",
+   "sha256": "8d9930f4a909fb3185cabcff027eba2aa2351b7d8f264eba82b99d4c24c038d3",
+   "bytes": 5519
+  },
+  {
+   "url": "/ShipSimDemo/Transporter/discovery.md",
+   "sha256": "f7f7efb08e2a7fe16708419cad7648ec3b4d133dd74e0956562922932033a96f",
+   "bytes": 8860
+  },
+  {
+   "url": "/ShipSimDemo/WarpField/discovery.md",
+   "sha256": "47d9f7c9f371a83797d6447d40276c3b27bed76e073e907b362bb7926e78cb28",
+   "bytes": 3359
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-0__eIc98.js",
+   "sha256": "8bac9419b52dac8f5653674c602d65d85bdcef0c05a56e645c4f4a42e90677d1",
+   "bytes": 127245
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-36sAqu9y.js",
+   "sha256": "797207b8b957ca11187e17c70821430783eb34c35bb2de2e38fedfc3dffab2f8",
+   "bytes": 102879
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-A0_NtWTQ.js",
+   "sha256": "d27bffb4a73a1fa93989bcb4660e82566dc0bd505c3d1ff078c0fc8979b0f446",
+   "bytes": 106979
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-B4lXT--I.js",
+   "sha256": "3a77b4a90660ed41017366e76fe5eb55ffa5e831becb401ffe2db051e840b5a2",
+   "bytes": 137611
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-B6n_oq8e.js",
+   "sha256": "f56923331891791b42454306fab1c5f7f325f640fe1462ecfa5f59a676852d89",
+   "bytes": 224083
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-BBQ2jbB1.js",
+   "sha256": "e56cf9314a6958d6ef667a5cc9be486ab18480205dd10ac772a9ed23da33fbf4",
+   "bytes": 158388
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-BNRIp96H.js",
+   "sha256": "f6b12165fc80988851b7d7f18aecc53fde46b72d107592115e597c575254ba26",
+   "bytes": 2852
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-BQ227_jt.js",
+   "sha256": "d9d1436067bee142a9dfbbc84280ca7f79e40dba9e677f909e2510352c7c9ace",
+   "bytes": 194756
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-BvIG9vGA.js",
+   "sha256": "52e77a34cde39bd66bddca00c4b292a849fe4c47d245eec3082cd928f6963028",
+   "bytes": 407563
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-Bx6Ym1EM.js",
+   "sha256": "eb87e38f04517df7ecf42e6f67f27c4083a2906906a81931d83f67436ede80d7",
+   "bytes": 125363
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-C1rX33Bg.js",
+   "sha256": "8157add0c82702c94888662b5c41af526ffa2a93a7de52b7897ccc941d33921c",
+   "bytes": 249870
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-C2BA68g0.js",
+   "sha256": "8cdf94b2df95ba74f740b057795871d09e5cf7f61e9fb3afaa605a7058946b1a",
+   "bytes": 110029
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-CGc8rRAf.js",
+   "sha256": "de7013596b229bb6bc430b8ae5acb18f6de0d0062989c52a11dde11d5c2e7841",
+   "bytes": 102084
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-CheQwTyW.js",
+   "sha256": "164d7875f152c7a3b065b0513407544930e61559b54aa086407c206a9f638545",
+   "bytes": 110276
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-Cssj6znU.js",
+   "sha256": "77aadade70713d62f08bc929505c7c7d075fb37a69e6188cee1cb3c2bccd6489",
+   "bytes": 112195
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-D-dPNhYS.js",
+   "sha256": "601384bca138a664f7716121cd0cd0731fd0b5c3bf75a8d886650ec1f37eeaee",
+   "bytes": 182186
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-D4Vb074E.js",
+   "sha256": "e8f6bac6d5d60e14d033bcda6575df5b4125de9e0496d61f23b8061a16622284",
+   "bytes": 178568
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-D9NfwcEr.js",
+   "sha256": "2f93d87e41db60e8ebf30dc98a8ca713291caf597228933edd62fa2f1eebdacc",
+   "bytes": 616623
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-DI1bVCJq.js",
+   "sha256": "5f1330eeab4c2a6fe992491dc20f3de97f3feb618615053ecbfe524daf1f202f",
+   "bytes": 163613
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-DhbG2zLD.js",
+   "sha256": "fe1598feba7ac5380a71af8d20b3b10573cb1df3af83687c6f58e84bb88d4a54",
+   "bytes": 285060
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-EvUwMV5N.js",
+   "sha256": "26e795b92e29ad72b0ff41d1c3d4abb29414e5f3a95dc9486db7205195d8cc4c",
+   "bytes": 125693
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-VzywPbt1.js",
+   "sha256": "44efcafba86f5deb2475d183df5dbaed6305dd0eb4b0af84d20cb8cf44519a30",
+   "bytes": 179442
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-a_aLU6xr.js",
+   "sha256": "28d407535c00f67e14e556757acdeda4fb35d8299020ec09b933989f4f07de2a",
+   "bytes": 137365
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-o6c-wcA-.js",
+   "sha256": "ee1f723713e3d9a313cb9f90109e644b85ef8bb4726cad8f2276ca4db7dc9fd0",
+   "bytes": 167550
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-pf6CWoNz.js",
+   "sha256": "fe5d601daf4f007699defbdb88ca89a9079bcefc41404c60d2be4eeabe4e121c",
+   "bytes": 117627
+  },
+  {
+   "url": "/ShipSimDemo/brand/xelseor-emblem.png",
+   "sha256": "ee9a7471d42aba59c2f0e6ca19414d97e29bcbe56ab85847c764f881e22ec3b0",
+   "bytes": 30000
   }
  ],
  "heavy": [
-  {
-   "url": "/ShipSimDemo/Weapons/simulation-icon.svg",
-   "sha256": "5faf6daf22469962efa28b6e342743edaf0e71221846eeca701fa7784afff830",
-   "bytes": 251
-  },
-  {
-   "url": "/ShipSimDemo/Weapons/admin-icon.svg",
-   "sha256": "bfe43ad896145b390dfd1e08135318928b01567d7267395b5a78a0e789300860",
-   "bytes": 378
-  },
-  {
-   "url": "/ShipSimDemo/Weapons/index.html",
-   "sha256": "008d624dbc5a5052d69f04ac04684b0d3debeac0bd74510cecc323d0b3a12f29",
-   "bytes": 782
-  },
-  {
-   "url": "/ShipSimDemo/Weapons/main-HNGCEZAO.js",
-   "sha256": "e0c56ce0fc635f44b1e72d3c3c09a23ab53c48460da649459308361422ae3783",
-   "bytes": 812
-  },
   {
    "url": "/ShipSimDemo/models/mars-atmosphere.frag.glsl",
    "sha256": "68b6946a6148613b932c7a0ed5928abb6684ab8b25512f136f734aef16a20ff2",
@@ -664,24 +371,19 @@
    "bytes": 1453
   },
   {
-   "url": "/ShipSimDemo/Weapons/styles-IXDVMELG.css",
-   "sha256": "8de4f336a1dd7abca2658b09a06b60df45d92173d0adb9ecfc565b72fcddb2d6",
-   "bytes": 4937
+   "url": "/ShipSimDemo/Assets/audio/shield-hit.wav",
+   "sha256": "870bff3f8345aacc1c30986ffc2f74dc8c009e611a16afddc7682c908b398662",
+   "bytes": 61782
   },
   {
-   "url": "/ShipSimDemo/Weapons/favicon.ico",
-   "sha256": "f9102be80297c0529207607be5277b4f90bca89d65988fa1771b91c7894e815f",
-   "bytes": 15086
+   "url": "/ShipSimDemo/Assets/audio/hull-hit.wav",
+   "sha256": "68f63e121736edac6bd7b70b1a455910ec75048da5b3796ff0572ccac6008b4a",
+   "bytes": 123522
   },
   {
-   "url": "/ShipSimDemo/Weapons/terran-escort-v7.jpg",
-   "sha256": "59d6e2ec337c049fb08d74b72a6a4260e9e23f379dd6de839e61bf03e1c55744",
-   "bytes": 32326
-  },
-  {
-   "url": "/ShipSimDemo/Weapons/chunk-T6JYABCD.js",
-   "sha256": "bd9646646046ad95eba8447ef9bbdf009ae813b4f0aa4ec92435006b8678fc81",
-   "bytes": 272811
+   "url": "/ShipSimDemo/Assets/yellow_star.glb",
+   "sha256": "6d897e7424c69ca6a54187573940136b289ec4fc4f210e14d92edff93c71725d",
+   "bytes": 770816
   },
   {
    "url": "/ShipSimDemo/models/planets/specific/Uranus/PlanetUranusTop.png",
@@ -702,11 +404,6 @@
    "url": "/ShipSimDemo/models/planets/specific/Saturn/PlanetSaturnTop.png",
    "sha256": "d8bb9ec2bcc6ca610e7cb9ea41f9899702c5a06b8ae92aaf7057782aebdb3118",
    "bytes": 929921
-  },
-  {
-   "url": "/ShipSimDemo/Weapons/chunk-WKHDWDMW.js",
-   "sha256": "8c09cdaab0ecbc6028342c702d1051d33a5fe4f6e73dbe2c64b2eced1c8d2dfd",
-   "bytes": 979813
   },
   {
    "url": "/ShipSimDemo/models/planets/specific/Uranus/PlanetBack.png",
@@ -882,11 +579,6 @@
    "url": "/ShipSimDemo/models/planets/specific/Mars/PlanetMars.glb",
    "sha256": "c759e289d599fd4d5d26168e95ee86af770098fd2baeddf54b7c0eb4b83f73cd",
    "bytes": 12406048
-  },
-  {
-   "url": "/ShipSimDemo/Weapons/assets/Terran-Escort.glb",
-   "sha256": "2528606d8a6630987863f2eb3eaccd0fec916596ffdbf6e558a2a33a41b6166d",
-   "bytes": 14383124
   },
   {
    "url": "/ShipSimDemo/models/planets/specific/Mercury/PlanetMercury.glb",

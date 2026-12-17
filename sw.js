@@ -1,4 +1,4 @@
-const MPS_VERSION = "2ad0f9f8a3083311c45686e5b6da555c2fbb9bcba5188ff9b3b6895dc8c844e3";
+const MPS_VERSION = "7119f17063d21d4741edbe60e8a638c1d45235992e6eefa1e786846c85ab9946";
 "use strict";
 (() => {
   // demo-app/pwa/worker/worker-core.ts

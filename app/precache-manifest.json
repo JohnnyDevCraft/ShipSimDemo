@@ -1,5 +1,5 @@
 {
- "version": "7119f17063d21d4741edbe60e8a638c1d45235992e6eefa1e786846c85ab9946",
+ "version": "5699a91823bbcee10be1f1590d521abdbbd2d39c221566dda84252201fc9e718",
  "shell": [
   {
    "url": "/ShipSimDemo/Battery/index.html",
@@ -148,13 +148,13 @@
   },
   {
    "url": "/ShipSimDemo/app/index.html",
-   "sha256": "929b261f0625b60a2579798d82e96c78ae3c9e78e8a510a5a135e30ae68d2c41",
+   "sha256": "13559a5da03c85163688ed4513b86cab36154516d8c46d7b0e62515dd72cd776",
    "bytes": 1095
   },
   {
-   "url": "/ShipSimDemo/app/main-6MZKFHXQ.js",
-   "sha256": "c11ba3dd433abdeb54c932585ecee24db34ae6392cfed1333ba5ae328e8ae2b3",
-   "bytes": 278485
+   "url": "/ShipSimDemo/app/main-QIFYJKD4.js",
+   "sha256": "a7ce4b9dd01327b991ea757c8fcdb2634f73824db78958ad183df0f76f80753c",
+   "bytes": 278667
   },
   {
    "url": "/ShipSimDemo/app/manifest.webmanifest",
@@ -162,9 +162,9 @@
    "bytes": 699
   },
   {
-   "url": "/ShipSimDemo/app/styles-UZK2VFFL.css",
-   "sha256": "64903d72d64ce8007cd5a1b07c927b59268fbf1027d418bf29d9edad83383f41",
-   "bytes": 458
+   "url": "/ShipSimDemo/app/styles-XDPSN6TI.css",
+   "sha256": "f64721c5db3d9c3e6d3eb5a7c77cf42780248d5373cc6b42b176ab94af53a524",
+   "bytes": 605
   },
   {
    "url": "/ShipSimDemo/favicon.ico",
@@ -224,129 +224,129 @@
    "bytes": 3359
   },
   {
-   "url": "/ShipSimDemo/app/chunk-7Aay1s5c.js",
-   "sha256": "5eda697675fd21ae3ae26a713278b67e7d2feccfd3931216e2d8bb6d57493390",
-   "bytes": 196047
+   "url": "/ShipSimDemo/app/chunk-BBUIqvRA.js",
+   "sha256": "4225c12c9b76a4217c3b7bca38d58cbe50776926846b07d3b98294157b818c80",
+   "bytes": 180765
   },
   {
-   "url": "/ShipSimDemo/app/chunk-B5AG1rBQ.js",
-   "sha256": "01da6ce8aa6d84bc842cc40923acd3cb9dbd0f5300f422bc0e25aa4556814375",
-   "bytes": 181019
+   "url": "/ShipSimDemo/app/chunk-BCMGX_iJ.js",
+   "sha256": "f6ad12809770747e8926684183d8c92fc45a7e28a60767e88e8d71182eb442fd",
+   "bytes": 126418
   },
   {
-   "url": "/ShipSimDemo/app/chunk-B9nu22dO.js",
-   "sha256": "7ec6b6b5c25baaa88249bbad42e0d2709df39b8b265ea19ec161e47e8e0dc0fb",
-   "bytes": 183659
+   "url": "/ShipSimDemo/app/chunk-BQQ4bF7W.js",
+   "sha256": "4b78c087fbe609baf41ce26cda6e78741114d59f1663e95c62c1bfe8eec2a1ed",
+   "bytes": 126965
   },
   {
-   "url": "/ShipSimDemo/app/chunk-BIshYybV.js",
-   "sha256": "ce44b594f964425744fa1a1d8b39565ceafb2dfd180bf034aebfb8db06504462",
-   "bytes": 409063
+   "url": "/ShipSimDemo/app/chunk-B_awlRo0.js",
+   "sha256": "439cfd7619b2eebbceebcf75c8c9b9cee5dc225a64106b4adb1fb827f2d18f87",
+   "bytes": 195865
   },
   {
-   "url": "/ShipSimDemo/app/chunk-BNGPljCo.js",
-   "sha256": "3add531ca7b7615e98fb17c66115d138198ed5519eb5c335680915d945fea3b8",
-   "bytes": 103477
+   "url": "/ShipSimDemo/app/chunk-C1zjOaVL.js",
+   "sha256": "3f9de8347af5d2c41a88bbbd513176d034120cc842c308603232b8a00e9665c1",
+   "bytes": 108366
   },
   {
-   "url": "/ShipSimDemo/app/chunk-BWJIw_BB.js",
-   "sha256": "4cd19c36a0459eb99f753467119a7673613a53a735059fcdcd5ec68fb34c6e16",
-   "bytes": 138596
+   "url": "/ShipSimDemo/app/chunk-C7q4wSOQ.js",
+   "sha256": "6b3189ff3613a2b51b5c5d1d259b0247d9d0a008405ed0ac4e6c90520cb80a05",
+   "bytes": 179843
   },
   {
-   "url": "/ShipSimDemo/app/chunk-BYteZIC5.js",
-   "sha256": "f1c9f5106c44b828d1294627ee92b683a124267e4ac30058fb111fc3d17e607a",
-   "bytes": 111532
+   "url": "/ShipSimDemo/app/chunk-CVrAIJi2.js",
+   "sha256": "0c2c1106ba58deadad0a00bbf59c8f397d1fa40379c678297500fc35ec35c060",
+   "bytes": 251159
   },
   {
-   "url": "/ShipSimDemo/app/chunk-Bw02lyA-.js",
-   "sha256": "3f4692ad3723face99584a0c01956310952469c712fb56b1b2ef217736ba59fa",
-   "bytes": 616623
+   "url": "/ShipSimDemo/app/chunk-CZfDyTHS.js",
+   "sha256": "02a620e8a34caa9d8a74f0bba12b68321b213a8b454c516f6b8df676bc32bca2",
+   "bytes": 286258
   },
   {
-   "url": "/ShipSimDemo/app/chunk-By-4sAGS.js",
-   "sha256": "d8fd1d65638582399ac36ea6eea3edbf173a00bffd9c3c29da3955b3c782e2eb",
-   "bytes": 108584
-  },
-  {
-   "url": "/ShipSimDemo/app/chunk-CGQDclAk.js",
-   "sha256": "46370ed44137cdb76558b13e8467fc4342b3e523df49c030eadaabc3a460839c",
-   "bytes": 180097
-  },
-  {
-   "url": "/ShipSimDemo/app/chunk-CH7ntAvm.js",
-   "sha256": "2aa6fb43f3ffa3e3df28e4e0017a21b9c3bb8a03b012dd1b1a29e21ee855946a",
-   "bytes": 118953
-  },
-  {
-   "url": "/ShipSimDemo/app/chunk-CKpGjqOW.js",
-   "sha256": "c0c6a6866381cd762b89854e40c8e06a670317a6347989f6e65bc273193ed03e",
-   "bytes": 111393
-  },
-  {
-   "url": "/ShipSimDemo/app/chunk-C_Si9IaS.js",
-   "sha256": "5b0479d5b1e6544b697c9604c42cb86005e7a6cf1f2974661da7d159ab316a3a",
-   "bytes": 286476
-  },
-  {
-   "url": "/ShipSimDemo/app/chunk-CdRGyaf-.js",
-   "sha256": "1ce9a0a4d14bfbe08bf7bd5a1e47dafa534bd3c407e3e38ffddfd08706994549",
+   "url": "/ShipSimDemo/app/chunk-C_Y0WBm4.js",
+   "sha256": "b70b7afa693bccf201dd3a396ce98582485176e74641a56d2d0f8e6221c00fda",
    "bytes": 2852
   },
   {
-   "url": "/ShipSimDemo/app/chunk-Cp29IhXv.js",
-   "sha256": "8e3ecc994431e718b96f518a5699ba10b6677b457b890362e5bc6721dac6f5b1",
-   "bytes": 126672
+   "url": "/ShipSimDemo/app/chunk-Cer-Z6i9.js",
+   "sha256": "db7d7cc9e578ecb4a58de951f751c9e30781023f9995de2bd6f50cc1c60c7bb9",
+   "bytes": 164559
   },
   {
-   "url": "/ShipSimDemo/app/chunk-D7GOKMjf.js",
-   "sha256": "b8b6ddf881bb58aeba2be05e247e5452e716e9900a33ed4d2f292da5fab7e9e4",
-   "bytes": 104255
+   "url": "/ShipSimDemo/app/chunk-CgXZLRSt.js",
+   "sha256": "7a426dafbae9908ba1d0702fdc5910d50b40b75427ff5a31eb4db981691c6b09",
+   "bytes": 111350
   },
   {
-   "url": "/ShipSimDemo/app/chunk-D9UIbJRt.js",
-   "sha256": "f08b4ab6595e55a2a02bf33bf0775a3a4fbf3434af093775a074a277708ce127",
-   "bytes": 159602
+   "url": "/ShipSimDemo/app/chunk-Cpz6lS0V.js",
+   "sha256": "a334ef95d7e48637291dbb8cb573f021fc1666e05e3655efd4b110e1c32a177b",
+   "bytes": 113510
   },
   {
-   "url": "/ShipSimDemo/app/chunk-DGQtKAOu.js",
-   "sha256": "8036d52d3f9bea840b16c90103ac75cb908142164ed10de437bad35ba770a9f9",
-   "bytes": 251413
+   "url": "/ShipSimDemo/app/chunk-D0ozdMl7.js",
+   "sha256": "17e43a12e78603f68f620bb12c8a3c63475951739ea4aa9375f84a0321a21b96",
+   "bytes": 168736
   },
   {
-   "url": "/ShipSimDemo/app/chunk-DWPq1o1p.js",
-   "sha256": "a5c258ffc01a2198f5790f86f87a24188a359c1ef9e3cf06094c1dbe4b3e1f77",
-   "bytes": 225291
+   "url": "/ShipSimDemo/app/chunk-D39GxZrW.js",
+   "sha256": "e14554c2f2b80e9ccdeb991ab9be324869043693b4116777206fb550b4c125ba",
+   "bytes": 111211
   },
   {
-   "url": "/ShipSimDemo/app/chunk-Df-RBSeM.js",
-   "sha256": "aad51185bd033449a8007ba51ea922eb06e9ad151835aa5b0783b34f610b8d26",
-   "bytes": 139111
+   "url": "/ShipSimDemo/app/chunk-DHWQkYKB.js",
+   "sha256": "9a3efa825cd3ae5718f197850fb08506ea257f088e57803487c2e64142cac0b9",
+   "bytes": 128603
   },
   {
-   "url": "/ShipSimDemo/app/chunk-DsON_Vu6.js",
-   "sha256": "983fbef1206375caaa71b41b2f5242ceedcb9fcada0637362544346dfd0ac47e",
-   "bytes": 113728
+   "url": "/ShipSimDemo/app/chunk-DWmPsRd2.js",
+   "sha256": "97fc25aaf226708c563f6db1d5bacb41c29f9a4fe47361419b2c0843583a73a7",
+   "bytes": 118735
   },
   {
-   "url": "/ShipSimDemo/app/chunk-KgBQlrOh.js",
-   "sha256": "67f958f51b242d5bed9faa7beceef30e2d2ee48b78f5b49de7d21e2fa70d4e8e",
-   "bytes": 164749
+   "url": "/ShipSimDemo/app/chunk-DeD9UhsV.js",
+   "sha256": "d5ea9ffda902a5343252f32c0da9df92be436799e28981956c89d8b41f09a51c",
+   "bytes": 225145
   },
   {
-   "url": "/ShipSimDemo/app/chunk-T2A_dXBG.js",
-   "sha256": "d3c8289f5f8ef46e8f752744ba374d7674b14860fcb56e166a4c62070db23419",
-   "bytes": 128857
+   "url": "/ShipSimDemo/app/chunk-DgysTFKx.js",
+   "sha256": "adcce7528693c28a7ddb3c9b99067ab4079301bdbf610ebeccc7b95d82e32b1a",
+   "bytes": 104073
   },
   {
-   "url": "/ShipSimDemo/app/chunk-sMSiLW7Q.js",
-   "sha256": "3f45bd41ad808d5ce64259f60ad932af73bb847088a3039e7a880a4fc898c5db",
-   "bytes": 127111
+   "url": "/ShipSimDemo/app/chunk-Dq7An6gG.js",
+   "sha256": "f257ae7dfeab1ea9fc7d6d1e61e500276777b58f697d083a807818c0c2a59bea",
+   "bytes": 159456
   },
   {
-   "url": "/ShipSimDemo/app/chunk-vV9K1k_8.js",
-   "sha256": "b642c48fe5484f6f69636b527dce10ed0f112a56d027b1975633cf7839715514",
-   "bytes": 168954
+   "url": "/ShipSimDemo/app/chunk-DtqSQmwO.js",
+   "sha256": "dcb07ff21504f16548731b1484885571ef9d4978651191784c3dffdad3a50ad0",
+   "bytes": 616623
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-Sjh0Xtty.js",
+   "sha256": "930fb87b916d26e07cca55d2d4fe0aec006ac65e87943d1c192f6ac21ac067ed",
+   "bytes": 103295
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-Wbtwdep7.js",
+   "sha256": "8838edf5ceccb66f73bf6e1ed0418df1ab6216e3df11e029b0a8e855b0037b9b",
+   "bytes": 138414
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-d_haqxGy.js",
+   "sha256": "bcc8c1290b9c17066cb7c93b29671448bfd95ece9f66f38e3ca9a8e93518f639",
+   "bytes": 408845
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-iWIiad_9.js",
+   "sha256": "12690e8808956000f2d2e61a912ffd2a08db6e90381dfb045f1f2316cabfc10f",
+   "bytes": 138929
+  },
+  {
+   "url": "/ShipSimDemo/app/chunk-yxTMWCyR.js",
+   "sha256": "f6d735ffe04383c4aacd4c585d6c0a9422d8d6e4ef4d599a259e90a8f7ff31c3",
+   "bytes": 183405
   },
   {
    "url": "/ShipSimDemo/brand/xelseor-emblem.png",

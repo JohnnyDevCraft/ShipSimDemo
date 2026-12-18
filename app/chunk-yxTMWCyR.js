@@ -1,4 +1,4 @@
-import{n as m,r as n,t as l}from"./main-6MZKFHXQ.js";import"./chunk-Bw02lyA-.js";import"./chunk-CdRGyaf-.js";var Na=`TorpedoLaunch`;var Ra=`torpedolaunch`;var za=!1;var $a=!0;var qa={class:`scope-page launch`};var Ha=`/* Shared/console.css */
+import{n as m,r as n,t as l}from"./main-QIFYJKD4.js";import"./chunk-DtqSQmwO.js";import"./chunk-C_Y0WBm4.js";var Na=`TorpedoLaunch`;var Ra=`torpedolaunch`;var za=!1;var $a=!0;var qa={class:`scope-page launch`};var Ha=`/* Shared/console.css */
 /* Shared look of the bridge consoles (Helm Control, Navigation Control). The map fills the window and
    every control floats over it. All sizes are in rem and the root font size follows the window, so a
    console scales as one piece from an iPad (portrait or landscape) up to a 4K monitor. */
@@ -89,11 +89,11 @@ button.danger { color: #ffd0c4; background: rgba(70, 22, 18, 0.85); border-color
 .panel h2, .modal h2 { margin: 0; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.16em; color: var(--text); }
 small { font-size: 0.7rem; letter-spacing: 0.12em; color: var(--muted); }
 
-.col { position: fixed; top: calc(calc(var(--top-h) + 0.6rem) + var(--mps-safe-top, 0px)); bottom: calc(var(--pad) + var(--mps-safe-bottom, 0px)); display: flex; flex-direction: column; gap: 0.9rem; pointer-events: none; z-index: 2; }
+.col { position: fixed; top: calc(calc(var(--top-h) + 0.6rem) + var(--mps-safe-top, 0px)); bottom: var(--pad); display: flex; flex-direction: column; gap: 0.9rem; pointer-events: none; z-index: 2; }
 .col.left { left: calc(var(--pad) + var(--mps-safe-left, 0px)); width: var(--left-w); }
 .col.right { right: calc(var(--pad) + var(--mps-safe-right, 0px)); width: var(--right-w); align-items: flex-end; }
 @media (orientation: portrait) {
-  .col.left, .col.right { bottom: calc(calc(var(--dock-h) + 0.4rem) + var(--mps-safe-bottom, 0px)); }
+  .col.left, .col.right { bottom: calc(var(--dock-h) + 0.4rem); }
   .topbar { gap: 0.6rem; }
   .brand span { display: none; }
   .scan-tabs button { min-width: 6.5rem; }
@@ -200,7 +200,7 @@ small { font-size: 0.7rem; letter-spacing: 0.12em; color: var(--muted); }
 
 /* \u2500\u2500 Dock \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 .dock {
-  position: fixed; bottom: calc(0px + var(--mps-safe-bottom, 0px)); left: 50%; transform: translateX(-50%); z-index: 2; height: var(--dock-h);
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 2; height: var(--dock-h);
   display: flex; align-items: flex-start; justify-content: center; gap: 0.45rem; padding: 0.75rem 2.4rem 0;
   filter: drop-shadow(0 0 0.8rem rgba(20, 110, 220, 0.3));
 }
@@ -218,7 +218,7 @@ small { font-size: 0.7rem; letter-spacing: 0.12em; color: var(--muted); }
 }
 
 /* \u2500\u2500 Map chips and notices \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
-.contact-chip { position: fixed; z-index: 2; left: 50%; bottom: calc(calc(var(--dock-h) + 0.6rem) + var(--mps-safe-bottom, 0px)); transform: translateX(-50%); max-width: 46rem; padding: 0.45rem 1rem; border: 1px solid var(--edge-soft); border-radius: 2rem; background: var(--panel); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--cyan); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.contact-chip { position: fixed; z-index: 2; left: 50%; bottom: calc(var(--dock-h) + 0.6rem); transform: translateX(-50%); max-width: 46rem; padding: 0.45rem 1rem; border: 1px solid var(--edge-soft); border-radius: 2rem; background: var(--panel); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--cyan); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .toast { position: fixed; z-index: 5; left: 50%; top: calc(calc(var(--top-h) + 0.9rem) + var(--mps-safe-top, 0px)); transform: translate(-50%, -0.4rem); max-width: min(40rem, 50vw); padding: 0.6rem 1.1rem; border: 1px solid var(--edge); border-radius: 0.7rem; background: var(--panel-solid); font-size: 0.82rem; line-height: 1.45; text-align: center; box-shadow: 0 0.5rem 1.6rem rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (orientation: portrait) {
@@ -313,7 +313,7 @@ select { min-height: 2.75rem; padding: 0 0.7rem; border: 1px solid var(--edge); 
 .weapon-state[data-level="bad"] { color: #ff6b6b; text-shadow: 0 0 0.5rem rgba(255, 80, 80, 0.6); }
 
 /* Columns stop above the bottom bar so the bar never covers them. */
-.col { bottom: calc(calc(var(--dock-h) + 0.5rem) + var(--mps-safe-bottom, 0px)); }
+.col { bottom: calc(var(--dock-h) + 0.5rem); }
 .thead h2, .thead small { white-space: nowrap; }
 
 /* \u2500\u2500 Aim tape \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
@@ -385,7 +385,7 @@ select { min-height: 2.75rem; padding: 0 0.7rem; border: 1px solid var(--edge); 
 .advisory {
   position: fixed; z-index: 2; margin: 0;
   left: calc(calc(var(--pad) * 2 + var(--left-w)) + var(--mps-safe-left, 0px)); right: calc(calc(var(--pad) * 2 + var(--right-w)) + var(--mps-safe-right, 0px));
-  bottom: calc(calc(var(--dock-h) + 0.5rem) + var(--mps-safe-bottom, 0px)); min-height: var(--advisory-h);
+  bottom: calc(var(--dock-h) + 0.5rem); min-height: var(--advisory-h);
   display: flex; align-items: center; justify-content: center; padding: 0.3rem 1rem;
   border: 1px solid var(--edge-soft); border-radius: 2rem; background: var(--panel); pointer-events: none;
   font-size: 0.82rem; line-height: 1.3; letter-spacing: 0.03em; text-align: center; color: #ffe04b;
@@ -426,7 +426,7 @@ select { min-height: 2.75rem; padding: 0 0.7rem; border: 1px solid var(--edge); 
 /* Combat (MissionProtocol 1.0.0-Beta9): critical damage, the targeting computer offline, the lock button, a wreck, a place's shield. */
 .critical-note { margin: 0; flex: none; padding: 0.4rem 0.6rem; border: 1px solid rgba(255, 90, 90, 0.55); border-radius: 0.55rem; background: rgba(70, 12, 12, 0.6);
   color: #ff8f8f; font-size: 0.68rem; line-height: 1.35; letter-spacing: 0.04em; }
-.targeting-offline { position: fixed; z-index: 2; left: 50%; transform: translateX(-50%); bottom: calc(calc(var(--dock-h) + var(--advisory-h) + 1.1rem) + var(--mps-safe-bottom, 0px));
+.targeting-offline { position: fixed; z-index: 2; left: 50%; transform: translateX(-50%); bottom: calc(var(--dock-h) + var(--advisory-h) + 1.1rem);
   padding: 0.35rem 1.1rem; border: 1px solid rgba(255, 90, 90, 0.7); border-radius: 2rem; background: rgba(60, 8, 8, 0.85); pointer-events: none;
   color: #ff8f8f; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; white-space: nowrap; box-shadow: 0 0 1rem rgba(255, 60, 60, 0.35); }
 .lock-btn { min-height: 2.4rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; }

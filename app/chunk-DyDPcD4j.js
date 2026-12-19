@@ -1,4 +1,4 @@
-import{n as m,t as l}from"./main-QIFYJKD4.js";var mt=`Command`;var pt=`command`;var ut=!1;var gt=!1;var ht={class:`command`};var bt=`/* Shared/console.css */
+import{n as m,t as l}from"./main-MR3HWPGJ.js";var mt=`Command`;var pt=`command`;var ut=!1;var gt=!1;var ht={class:`command`};var bt=`/* Shared/console.css */
 /* Shared look of the bridge consoles (Helm Control, Navigation Control). The map fills the window and
    every control floats over it. All sizes are in rem and the root font size follows the window, so a
    console scales as one piece from an iPad (portrait or landscape) up to a 4K monitor. */

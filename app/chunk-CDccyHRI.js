@@ -1,4 +1,4 @@
-import{n as m,t as l}from"./main-QIFYJKD4.js";var Nt=`CargoBay`;var It=`cargobay`;var qt=!1;var Bt=!1;var Pt={class:`cargo-bay`};var zt=`/* Shared/console.css */
+import{n as m,t as l}from"./main-MR3HWPGJ.js";var Nt=`CargoBay`;var It=`cargobay`;var qt=!1;var Bt=!1;var Pt={class:`cargo-bay`};var zt=`/* Shared/console.css */
 /* Shared look of the bridge consoles (Helm Control, Navigation Control). The map fills the window and
    every control floats over it. All sizes are in rem and the root font size follows the window, so a
    console scales as one piece from an iPad (portrait or landscape) up to a 4K monitor. */

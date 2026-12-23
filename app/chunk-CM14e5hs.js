@@ -1,4 +1,4 @@
-import{n as m,r as n,t as l}from"./main-MR3HWPGJ.js";import"./chunk-Dp8JzAWU.js";import"./chunk-Dxw5ox-V.js";var Ra=`PhaseCannon`;var Ba=`phasecannon`;var za=!1;var $a=!0;var Wa={class:`scope-page energy`,"data-weapon":`cannon`};var qa=`/* Shared/console.css */
+import{n as m,r as n,t as l}from"./main-CBZRI6ZU.js";import"./chunk-15Blnbnn.js";import"./chunk-CvipcIi3.js";var Ra=`PhaseCannon`;var Ba=`phasecannon`;var za=!1;var $a=!0;var Wa={class:`scope-page energy`,"data-weapon":`cannon`};var qa=`/* Shared/console.css */
 /* Shared look of the bridge consoles (Helm Control, Navigation Control). The map fills the window and
    every control floats over it. All sizes are in rem and the root font size follows the window, so a
    console scales as one piece from an iPad (portrait or landscape) up to a 4K monitor. */

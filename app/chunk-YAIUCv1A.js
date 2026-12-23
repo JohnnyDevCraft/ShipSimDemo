@@ -1,4 +1,4 @@
-import{n as m,r as n,t as l}from"./main-MR3HWPGJ.js";import"./chunk-Dp8JzAWU.js";import"./chunk-Dxw5ox-V.js";var Yn=`ViewScreen`;var Xn=`viewscreen`;var _n=!1;var Jn=!0;var Zn={class:`view-screen`};var Qn=`/* Shared/console.css */
+import{n as m,r as n,t as l}from"./main-CBZRI6ZU.js";import"./chunk-15Blnbnn.js";import"./chunk-CvipcIi3.js";var Yn=`ViewScreen`;var Xn=`viewscreen`;var _n=!1;var Jn=!0;var Zn={class:`view-screen`};var Qn=`/* Shared/console.css */
 /* Shared look of the bridge consoles (Helm Control, Navigation Control). The map fills the window and
    every control floats over it. All sizes are in rem and the root font size follows the window, so a
    console scales as one piece from an iPad (portrait or landscape) up to a 4K monitor. */

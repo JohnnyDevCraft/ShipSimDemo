@@ -1,4 +1,4 @@
-import{n as m,t as l}from"./main-MR3HWPGJ.js";var ot=`LifeSupport`;var st=`lifesupport`;var lt=!0;var dt=!1;var ct={class:`life`};var pt=`/* Shared/console.css */
+import{n as m,t as l}from"./main-CBZRI6ZU.js";var ot=`LifeSupport`;var st=`lifesupport`;var lt=!0;var dt=!1;var ct={class:`life`};var pt=`/* Shared/console.css */
 /* Shared look of the bridge consoles (Helm Control, Navigation Control). The map fills the window and
    every control floats over it. All sizes are in rem and the root font size follows the window, so a
    console scales as one piece from an iPad (portrait or landscape) up to a 4K monitor. */
